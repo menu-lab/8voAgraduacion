@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Fiesta de Graduación 8° Básico A • Colegio Altazor 2026</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a2238'/%3E%3Cline x1='32' y1='6' x2='32' y2='14' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='35' r='20' fill='%23253152' stroke='%23d4af37' stroke-width='2'/%3E%3Cellipse cx='32' cy='35' rx='12' ry='20' fill='none' stroke='%23d4af37' stroke-width='1.3' opacity='0.85'/%3E%3Cellipse cx='32' cy='35' rx='5' ry='20' fill='none' stroke='%23bae6fd' stroke-width='1.2' opacity='0.8'/%3E%3Cline x1='12' y1='35' x2='52' y2='35' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cline x1='15' y1='25' x2='49' y2='25' stroke='%23bae6fd' stroke-width='1.2' opacity='0.85'/%3E%3Cline x1='15' y1='45' x2='49' y2='45' stroke='%23bae6fd' stroke-width='1.2' opacity='0.85'/%3E%3Cpath d='M12 12l1.8 4.2L18 18l-4.2 1.8L12 24l-1.8-4.2L6 18l4.2-1.8z' fill='%23f5d97e'/%3E%3Cpath d='M52 14l1.4 3.1L56.5 18.5l-3.1 1.4L52 23l-1.4-3.1-3.1-1.4 3.1-1.4z' fill='%23bae6fd'/%3E%3Ccircle cx='51' cy='51' r='2.3' fill='%23f5d97e'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -291,7 +290,6 @@
       flex-shrink: 0;
     }
 
-    /* Fila Superior: DÍAS en grande */
     .cd-days-hero {
       display: inline-flex;
       align-items: baseline;
@@ -324,7 +322,6 @@
       color: #9e7b22;
     }
 
-    /* Fila Inferior: HORAS, MINUTOS Y SEGUNDOS */
     .cd-sub-row {
       display: flex;
       align-items: center;
@@ -364,21 +361,21 @@
       margin-top: 1px;
     }
 
-    /* Píldora de Mensaje Festivo según Días Restantes */
     .milestone-banner {
       display: none;
-      max-width: 94%;
-      padding: 5px 14px;
+      max-width: 96%;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(255, 250, 232, 0.94), rgba(235, 244, 255, 0.92));
-      border: 1.2px solid var(--gold-border);
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.20);
+      background: linear-gradient(135deg, rgba(255, 250, 232, 0.95), rgba(235, 244, 255, 0.94));
+      border: 1.3px solid var(--gold-border);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.22);
       font-family: 'Outfit', sans-serif;
       font-size: clamp(10.5px, 1.3dvh, 12.5px);
       font-weight: 500;
       color: var(--ink-primary);
       text-align: center;
       letter-spacing: 0.02em;
+      line-height: 1.3;
       animation: milestonePop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -386,7 +383,6 @@
       display: inline-block;
     }
 
-    /* Estado Especial: ¡LLEGÓ EL DÍA! */
     .today-hero-card {
       display: none;
       flex-direction: column;
@@ -1359,20 +1355,26 @@
     let dayCelebrationFired = false;
 
     function getFestiveMilestoneMessage(daysLeft) {
+      if (daysLeft === 20) {
+        return '🚀 ¡Solo faltan 20 días! Menos de un mes para nuestra gran Fiesta de Graduación.';
+      }
       if (daysLeft === 15) {
         return '✨ ¡Faltan solo 15 días! Arranca la cuenta regresiva oficial para nuestra gran noche.';
+      }
+      if (daysLeft === 14) {
+        return '🎊 ¡Quedan 2 semanas! Ya se empieza a sentir el ambiente de graduación.';
       }
       if (daysLeft === 10) {
         return '🔥 ¡Quedan 10 días! ¿Ya tienen listo su look semiformal? ¡Se viene épico!';
       }
       if (daysLeft === 7) {
-        return '🎉 ¡Solo 1 semana! Preparen las mejores poses y toda la energía para bailar.';
+        return '🎉 ¡Entramos en la semana de la fiesta! Preparen las mejores poses y energía para bailar.';
       }
       if (daysLeft === 2) {
         return '⚡ ¡Apenas 2 días! Últimos detalles... ¡Nuestra fiesta está a la vuelta de la esquina!';
       }
       if (daysLeft === 1) {
-        return '🌟 ¡Mañana es la gran noche! A cargar baterías para celebrar con todo.';
+        return '🌟 ¡Mañana es la gran fiesta! Dejen todo listo porque mañana celebramos con todo.';
       }
       return '';
     }
@@ -1419,7 +1421,6 @@
         elMins.textContent = String(m).padStart(2, '0');
         elSecs.textContent = String(s).padStart(2, '0');
 
-        // Calcula días calendario restantes para activar mensajes en hitos exactos (15, 10, 7, 2, 1)
         const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
         const startOfEvent = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate()).getTime();
         const calendarDaysLeft = Math.round((startOfEvent - startOfToday) / (1000 * 60 * 60 * 24));
