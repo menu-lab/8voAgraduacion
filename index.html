@@ -17,10 +17,9 @@
       --ink-muted: #64748b;
       --gold-border: rgba(212, 175, 55, 0.72);
       --gold-highlight: rgba(245, 217, 126, 0.85);
-      --gold-glow: 0 8px 26px rgba(212, 175, 55, 0.16), 0 10px 28px rgba(26, 34, 56, 0.08);
+      --gold-glow: 0 6px 20px rgba(212, 175, 55, 0.14), 0 8px 22px rgba(26, 34, 56, 0.07);
       --accent-crimson: #9e2a3b;
-      --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --glass-bg-strong: rgba(255, 255, 255, 0.92);
     }
 
     * {
@@ -33,10 +32,11 @@
 
     html, body {
       width: 100%;
+      height: 100%;
       height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
-      background-color: #f4f7fb;
+      background-color: #eef3fa;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 300;
       color: var(--ink-primary);
@@ -46,15 +46,15 @@
     }
 
     /* =========================================================
-       LIENZO MAESTRO 900x1700 PX (ZERO SCROLL)
+       LIENZO ADAPTATIVO 100% PANTALLA MÓVIL (ZERO SCROLL REAL)
     ========================================================= */
     #app-canvas {
       position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 100%;
       height: 100dvh;
       max-height: 100dvh;
-      aspect-ratio: 900 / 1700;
-      width: auto;
-      max-width: 100vw;
       background-color: #ffffff;
       overflow: hidden;
       display: flex;
@@ -84,6 +84,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       z-index: 1;
       opacity: 0;
       transition: opacity 1.1s ease;
@@ -125,26 +126,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2.4vh 5.5% 0;
+      padding: clamp(10px, 1.8dvh, 18px) 5% 0;
+      flex-shrink: 0;
     }
 
     .school-badge-pill {
       display: inline-flex;
       align-items: center;
-      padding: 8px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.76);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1.2px solid var(--gold-border);
-      box-shadow: 0 4px 16px rgba(26, 34, 56, 0.06);
+      box-shadow: 0 4px 14px rgba(26, 34, 56, 0.06);
     }
 
     .school-badge-text {
       font-family: 'Outfit', sans-serif;
-      font-size: clamp(10.5px, 1.4vh, 12.5px);
+      font-size: clamp(10px, 1.35dvh, 12px);
       font-weight: 500;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--ink-primary);
     }
@@ -153,14 +155,14 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 15px 7px 10px;
+      gap: 7px;
+      padding: 5px 13px 5px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1.2px solid var(--gold-border);
-      box-shadow: 0 6px 20px rgba(26, 34, 56, 0.10);
+      box-shadow: 0 4px 16px rgba(26, 34, 56, 0.10);
       cursor: pointer;
       color: var(--ink-primary);
       transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
@@ -171,8 +173,8 @@
     }
 
     .audio-note-circle {
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: var(--ink-primary);
       color: #ffffff;
@@ -193,8 +195,8 @@
     }
 
     @keyframes attentionPulse {
-      0%, 100% { box-shadow: 0 6px 20px rgba(26, 34, 56, 0.12), 0 0 0 0 rgba(212, 175, 55, 0.45); }
-      50% { box-shadow: 0 8px 24px rgba(26, 34, 56, 0.18), 0 0 0 7px rgba(212, 175, 55, 0); }
+      0%, 100% { box-shadow: 0 4px 16px rgba(26, 34, 56, 0.12), 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 6px 20px rgba(26, 34, 56, 0.18), 0 0 0 6px rgba(212, 175, 55, 0); }
     }
 
     @keyframes noteBounce {
@@ -204,14 +206,14 @@
     }
 
     .audio-note-circle svg {
-      width: 15px;
-      height: 15px;
+      width: 13px;
+      height: 13px;
       stroke-width: 2;
     }
 
     .audio-status-label {
       font-family: 'Outfit', sans-serif;
-      font-size: clamp(10px, 1.3vh, 11.5px);
+      font-size: clamp(9.5px, 1.25dvh, 11px);
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -225,28 +227,27 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      min-height: 21vh;
-      max-height: 24vh;
-      padding: 1.5vh 6% 0.5vh;
+      padding: clamp(6px, 1.1dvh, 14px) 5% clamp(2px, 0.5dvh, 6px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      flex-shrink: 0;
     }
 
     .elegant-title-guide {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.6vh;
+      gap: 2px;
     }
 
     .title-kicker {
       font-family: 'Outfit', sans-serif;
       font-weight: 400;
-      font-size: clamp(11px, 1.45vh, 14px);
-      letter-spacing: 0.30em;
+      font-size: clamp(10px, 1.3dvh, 13px);
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--ink-secondary);
     }
@@ -254,30 +255,30 @@
     .title-main {
       font-family: 'Outfit', sans-serif;
       font-weight: 200;
-      font-size: clamp(25px, 3.8vh, 38px);
-      letter-spacing: 0.10em;
+      font-size: clamp(20px, 3.1dvh, 32px);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-primary);
-      line-height: 1.15;
+      line-height: 1.12;
     }
 
     .title-main strong {
       display: block;
       font-weight: 500;
-      font-size: clamp(29px, 4.4vh, 44px);
-      letter-spacing: 0.12em;
-      margin-top: 2px;
+      font-size: clamp(23px, 3.6dvh, 36px);
+      letter-spacing: 0.10em;
+      margin-top: 1px;
     }
 
     .title-divider {
-      width: 68px;
+      width: 58px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, #c9a236, transparent);
-      margin-top: 0.9vh;
+      margin-top: clamp(4px, 0.7dvh, 8px);
     }
 
     /* =========================================================
-       RELOJ EN REVERSA ESTILIZADO CON TOQUE DORADO SUTIL
+       RELOJ EN REVERSA COMPACTO CON TOQUE DORADO SUTIL
     ========================================================= */
     .countdown-strip {
       position: relative;
@@ -285,86 +286,91 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 11px;
-      padding: 0.5vh 6% 1.2vh;
+      gap: 8px;
+      padding: clamp(4px, 0.7dvh, 10px) 5%;
+      flex-shrink: 0;
     }
 
     .cd-pill {
-      min-width: 62px;
-      padding: 9px 11px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(226, 237, 253, 0.65));
+      min-width: clamp(52px, 14vw, 64px);
+      padding: clamp(5px, 0.85dvh, 9px) 8px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.80), rgba(226, 237, 253, 0.68));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1.2px solid var(--gold-border);
       text-align: center;
-      box-shadow: 0 6px 18px rgba(26, 34, 56, 0.06);
+      box-shadow: 0 4px 14px rgba(26, 34, 56, 0.06);
     }
 
     .cd-num {
       display: block;
       font-family: 'Outfit', sans-serif;
       font-weight: 400;
-      font-size: clamp(18px, 2.5vh, 24px);
+      font-size: clamp(15px, 2.2dvh, 22px);
       color: var(--ink-primary);
       letter-spacing: 0.04em;
-      line-height: 1.1;
+      line-height: 1.08;
     }
 
     .cd-lbl {
       display: block;
-      font-size: clamp(8.5px, 1.1vh, 10.5px);
+      font-size: clamp(7.5px, 0.95dvh, 9.5px);
       font-weight: 400;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-secondary);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     /* =========================================================
-       BOTONERA CENTRAL: TONOS BOKEH CELESTE/LAVANDA + ORILLA DORADA
+       BOTONERA CENTRAL ELÁSTICA: GARANTIZA 4 BOTONES VISIBLES
     ========================================================= */
     .menu-stack {
       position: relative;
       z-index: 12;
       width: 100%;
-      padding: 0.5vh 7.5%;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: clamp(4px, 0.8dvh, 12px) 5.5%;
       display: flex;
       flex-direction: column;
-      gap: 1.8vh;
+      justify-content: center;
+      gap: clamp(7px, 1.25dvh, 14px);
     }
 
     .glass-action-btn {
       position: relative;
       width: 100%;
-      padding: 1.95vh 20px;
-      border-radius: 20px;
+      padding: clamp(8px, 1.35dvh, 15px) 15px;
+      border-radius: 17px;
       background: linear-gradient(
         135deg,
-        rgba(222, 239, 255, 0.78) 0%,
-        rgba(235, 232, 253, 0.74) 52%,
-        rgba(212, 238, 252, 0.80) 100%
+        rgba(222, 239, 255, 0.82) 0%,
+        rgba(235, 232, 253, 0.78) 52%,
+        rgba(212, 238, 252, 0.84) 100%
       );
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1.4px solid var(--gold-border);
+      border: 1.3px solid var(--gold-border);
       box-shadow: var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
       text-align: left;
       color: var(--ink-primary);
       opacity: 0;
-      transform: translateY(16px);
-      animation: btnReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      transform: translateY(12px);
+      animation: btnReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    .glass-action-btn:nth-child(1) { animation-delay: 0.15s; }
-    .glass-action-btn:nth-child(2) { animation-delay: 0.30s; }
-    .glass-action-btn:nth-child(3) { animation-delay: 0.45s; }
-    .glass-action-btn:nth-child(4) { animation-delay: 0.60s; }
+    .glass-action-btn:nth-child(1) { animation-delay: 0.12s; }
+    .glass-action-btn:nth-child(2) { animation-delay: 0.24s; }
+    .glass-action-btn:nth-child(3) { animation-delay: 0.36s; }
+    .glass-action-btn:nth-child(4) { animation-delay: 0.48s; }
 
     @keyframes btnReveal {
       to {
@@ -376,80 +382,91 @@
     .glass-action-btn:hover {
       background: linear-gradient(
         135deg,
-        rgba(234, 245, 255, 0.90) 0%,
-        rgba(242, 239, 255, 0.88) 52%,
-        rgba(226, 244, 255, 0.92) 100%
+        rgba(234, 245, 255, 0.92) 0%,
+        rgba(242, 239, 255, 0.90) 52%,
+        rgba(226, 244, 255, 0.94) 100%
       );
       border-color: var(--gold-highlight);
-      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.24), 0 12px 30px rgba(26, 34, 56, 0.11);
     }
 
     .glass-action-btn.tapped {
-      transform: scale(0.96);
+      transform: scale(0.97);
       background: rgba(255, 255, 255, 0.95);
     }
 
     .btn-left-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
     }
 
     .btn-icon-circle {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.86);
+      width: clamp(32px, 4.4dvh, 38px);
+      height: clamp(32px, 4.4dvh, 38px);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(212, 175, 55, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--ink-primary);
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(26, 34, 56, 0.05);
+      box-shadow: 0 3px 8px rgba(26, 34, 56, 0.05);
     }
 
     .btn-icon-circle svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       stroke-width: 1.5;
     }
 
     .btn-text-group {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
+      min-width: 0;
     }
 
     .btn-title {
       font-family: 'Outfit', sans-serif;
       font-weight: 500;
-      font-size: clamp(14.5px, 2vh, 17.5px);
-      letter-spacing: 0.04em;
+      font-size: clamp(13.5px, 1.85dvh, 16.5px);
+      letter-spacing: 0.03em;
       color: var(--ink-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .btn-subtitle {
       font-weight: 300;
-      font-size: clamp(11px, 1.38vh, 12.8px);
-      letter-spacing: 0.02em;
+      font-size: clamp(10.5px, 1.3dvh, 12px);
+      letter-spacing: 0.01em;
       color: var(--ink-secondary);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .touch-hint-icon {
-      width: 26px;
-      height: 26px;
+      width: 22px;
+      height: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #9e7b22;
-      opacity: 0.78;
+      opacity: 0.8;
+      flex-shrink: 0;
       animation: gentleTap 2.2s infinite ease-in-out;
     }
 
     .touch-hint-icon svg {
-      width: 17px;
-      height: 17px;
+      width: 15px;
+      height: 15px;
       stroke-width: 1.5;
     }
 
@@ -459,30 +476,32 @@
     }
 
     /* =========================================================
-       FOOTER FIJO INFERIOR (UBICACIÓN -> GOOGLE MAPS + ORILLA DORADA)
+       FOOTER FIJO INFERIOR (UBICACIÓN EXACTA -> GOOGLE MAPS)
     ========================================================= */
     .location-footer {
       position: relative;
       z-index: 12;
-      padding: 1.2vh 7.5% 2.6vh;
+      padding: clamp(4px, 0.8dvh, 10px) 5.5% clamp(12px, 2dvh, 22px);
+      flex-shrink: 0;
     }
 
     .location-link-card {
       width: 100%;
-      padding: 1.65vh 18px;
-      border-radius: 20px;
+      padding: clamp(9px, 1.35dvh, 14px) 15px;
+      border-radius: 17px;
       background: linear-gradient(
         135deg,
-        rgba(235, 244, 255, 0.84) 0%,
-        rgba(244, 242, 255, 0.82) 100%
+        rgba(235, 244, 255, 0.86) 0%,
+        rgba(244, 242, 255, 0.84) 100%
       );
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1.4px solid var(--gold-border);
+      border: 1.3px solid var(--gold-border);
       box-shadow: var(--gold-glow);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       text-decoration: none;
       color: var(--ink-primary);
       transition: transform 0.22s ease, background 0.22s ease;
@@ -495,12 +514,13 @@
     .loc-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .loc-pin-box {
-      width: 38px;
-      height: 38px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: #ffffff;
       border: 1px solid rgba(212, 175, 55, 0.6);
@@ -512,50 +532,50 @@
     }
 
     .loc-pin-box svg {
-      width: 17px;
-      height: 17px;
+      width: 15px;
+      height: 15px;
       stroke-width: 1.7;
     }
 
     .loc-address {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 400;
-      font-size: clamp(11.5px, 1.48vh, 13.8px);
-      line-height: 1.35;
+      font-size: clamp(11px, 1.35dvh, 13px);
+      line-height: 1.3;
       color: var(--ink-primary);
     }
 
     .loc-cta-pill {
-      padding: 7px 13px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: var(--ink-primary);
       border: 1px solid rgba(212, 175, 55, 0.65);
       color: #ffffff;
       font-family: 'Outfit', sans-serif;
       font-weight: 400;
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       flex-shrink: 0;
     }
 
     /* =========================================================
-       VENTANAS EMERGENTES (MODALES FINOS + ICONO TEMÁTICO + VOZ)
+       VENTANAS EMERGENTES (MODALES FINOS + TOM YORK JPG + VOZ LATINA)
     ========================================================= */
     .modal-backdrop {
       position: absolute;
       inset: 0;
       z-index: 35;
-      background: rgba(20, 28, 48, 0.30);
+      background: rgba(20, 28, 48, 0.32);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6%;
+      padding: 5%;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
     }
 
     .modal-backdrop.active {
@@ -565,19 +585,19 @@
 
     .modal-sheet {
       width: 100%;
-      max-height: 82vh;
-      border-radius: 26px;
+      max-height: 86dvh;
+      border-radius: 24px;
       background: var(--glass-bg-strong);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1.4px solid var(--gold-border);
-      box-shadow: 0 24px 60px rgba(20, 28, 48, 0.20);
-      padding: 24px 22px;
+      box-shadow: 0 24px 60px rgba(20, 28, 48, 0.22);
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      transform: translateY(18px) scale(0.97);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 13px;
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
     }
 
@@ -598,10 +618,10 @@
     }
 
     .voice-chip-btn {
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid rgba(212, 175, 55, 0.55);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       font-family: 'Outfit', sans-serif;
       font-size: 11px;
       font-weight: 400;
@@ -609,17 +629,17 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .close-modal-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: 1px solid rgba(212, 175, 55, 0.55);
       background: #ffffff;
       color: var(--ink-primary);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 300;
       display: flex;
       align-items: center;
@@ -627,6 +647,7 @@
       cursor: pointer;
     }
 
+    /* Contenedor cuadrado para las imágenes JPG de Tom York en cada ventana */
     .topic-voice-banner {
       width: 100%;
       border-radius: 18px;
@@ -634,27 +655,35 @@
       border: 1px solid rgba(212, 175, 55, 0.55);
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 12px 14px;
+      gap: 13px;
+      padding: 10px 12px;
     }
 
     .topic-icon-box {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
       background: #ffffff;
-      border: 1.2px solid rgba(212, 175, 55, 0.65);
+      border: 1.3px solid rgba(212, 175, 55, 0.70);
       box-shadow: 0 6px 16px rgba(212, 175, 55, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--ink-primary);
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .topic-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .topic-icon-box svg {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       stroke-width: 1.5;
     }
 
@@ -665,32 +694,32 @@
 
     @keyframes iconPulseTalk {
       from { transform: scale(1); box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15); }
-      to { transform: scale(1.06); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.38); }
+      to { transform: scale(1.05); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.38); }
     }
 
     .character-speech-hint {
       font-size: 12px;
       font-weight: 300;
       color: var(--ink-secondary);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .modal-heading {
       font-family: 'Outfit', sans-serif;
       font-weight: 400;
-      font-size: 21px;
+      font-size: 20px;
       letter-spacing: 0.04em;
       color: var(--ink-primary);
     }
 
     .modal-body-text {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 300;
-      line-height: 1.65;
+      line-height: 1.55;
       color: var(--ink-secondary);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .modal-body-text strong {
@@ -699,20 +728,20 @@
     }
 
     .info-card-clean {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(235, 244, 255, 0.55);
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: rgba(235, 244, 255, 0.60);
       border: 1px solid rgba(212, 175, 55, 0.45);
     }
 
     .clean-input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
+      padding: 11px 13px;
+      border-radius: 13px;
       border: 1px solid rgba(212, 175, 55, 0.55);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 300;
       color: var(--ink-primary);
       outline: none;
@@ -724,14 +753,14 @@
 
     .primary-pill-action {
       width: 100%;
-      padding: 13px 18px;
-      border-radius: 14px;
+      padding: 12px 16px;
+      border-radius: 13px;
       border: 1px solid var(--gold-border);
       background: var(--ink-primary);
       color: #ffffff;
       font-family: 'Outfit', sans-serif;
       font-weight: 400;
-      font-size: 14px;
+      font-size: 13.5px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
@@ -759,7 +788,7 @@
     <!-- Capa 40: Confeti sutil al tocar botones -->
     <canvas id="confetti-canvas"></canvas>
 
-    <!-- Barra Superior Minimalista: Solo Colegio Altazor + Botón de Nota Musical -->
+    <!-- Barra Superior Minimalista: Colegio Altazor + Botón de Nota Musical -->
     <div class="top-utility-bar">
       <div class="school-badge-pill">
         <span class="school-badge-text">Colegio Altazor</span>
@@ -794,7 +823,7 @@
       <div class="cd-pill"><span class="cd-num" id="cd-secs">00</span><span class="cd-lbl">Seg</span></div>
     </section>
 
-    <!-- Botonera Central Translúcida con Tonos Bokeh y Orilla Dorada -->
+    <!-- Botonera Central Elástica: Siempre Visible en Cualquier Pantalla -->
     <nav class="menu-stack" aria-label="Opciones de la fiesta de graduación">
       <button class="glass-action-btn" data-modal="modal-evento">
         <div class="btn-left-group">
@@ -803,7 +832,7 @@
           </div>
           <div class="btn-text-group">
             <span class="btn-title">La Fiesta y Sorpresas</span>
-            <span class="btn-subtitle">Viernes 18 de diciembre • 21:00 a 01:00 hrs</span>
+            <span class="btn-subtitle">Viernes 18 dic • 21:00 a 01:00 hrs</span>
           </div>
         </div>
         <span class="touch-hint-icon">
@@ -818,7 +847,7 @@
           </div>
           <div class="btn-text-group">
             <span class="btn-title">Dress Code Semiformal</span>
-            <span class="btn-subtitle">Guía de vestimenta cómoda y juvenil</span>
+            <span class="btn-subtitle">Vestimenta cómoda para bailar</span>
           </div>
         </div>
         <span class="touch-hint-icon">
@@ -833,7 +862,7 @@
           </div>
           <div class="btn-text-group">
             <span class="btn-title">Playlist del Curso</span>
-            <span class="btn-subtitle">Pide tus canciones favoritas para la fiesta</span>
+            <span class="btn-subtitle">Pide tus canciones favoritas</span>
           </div>
         </div>
         <span class="touch-hint-icon">
@@ -857,11 +886,11 @@
       </button>
     </nav>
 
-    <!-- Footer Fijo Inferior: Solo Dirección y Acceso Directo a Google Maps -->
+    <!-- Footer Fijo Inferior: Enlace Exacto a Google Maps -->
     <footer class="location-footer">
       <a
         class="location-link-card"
-        href="https://www.google.com/maps/search/?api=1&query=Lo+Arcaya,+Parcela+10,+Loteo+La+Portada,+Pirque,+Chile"
+        href="https://maps.app.goo.gl/oHcsudwTM2QgT9VR9"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -879,7 +908,7 @@
     </footer>
 
     <!-- =========================================================
-         VENTANAS EMERGENTES (MODALES FINOS + ICONO TEMÁTICO + VOZ LATINA)
+         VENTANAS EMERGENTES (MODALES FINOS + TOM YORK JPG + VOZ LATINA)
     ========================================================= -->
     <div class="modal-backdrop" id="modal-backdrop">
       <div class="modal-sheet" role="dialog" aria-modal="true">
@@ -891,7 +920,7 @@
           <button class="close-modal-btn" id="btn-close-modal" type="button" aria-label="Cerrar">✕</button>
         </div>
 
-        <!-- Caja con icono acorde al contenido de cada ventana -->
+        <!-- Caja cuadrada para cada JPG de Tom York (con respaldo de icono vectorial) -->
         <div class="topic-voice-banner">
           <div class="topic-icon-box" id="modal-topic-icon"></div>
           <p class="character-speech-hint" id="modal-voice-caption">Escuchando información de la fiesta...</p>
@@ -1300,7 +1329,7 @@
           utterance.lang = 'es-MX';
         }
 
-        utterance.rate = 0.90;
+        utterance.rate = 0.92;
         utterance.pitch = 1.10;
         utterance.volume = 1.0;
 
@@ -1311,7 +1340,7 @@
         utterance.onend = () => {
           index++;
           if (index < sentences.length && !voiceMuted) {
-            speechQueueTimer = setTimeout(speakNextSentence, 250);
+            speechQueueTimer = setTimeout(speakNextSentence, 240);
           } else {
             iconBox.classList.remove('speaking');
           }
@@ -1328,53 +1357,55 @@
     }
 
     /* =====================================================================
-       7. CONTENIDO E ICONOS TEMÁTICOS DE LAS VENTANAS EMERGENTES
+       7. CONTENIDO RESUMIDO + JPG DE TOM YORK (CON RESPALDO DE ICONO)
     ===================================================================== */
     const MODALS_DATA = {
       'modal-evento': {
         title: 'La Fiesta y Sorpresas',
-        iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>`,
-        voice: '¡Hola! Qué alegría invitarlos a nuestra Fiesta de Graduación del Octavo Básico A. Nos vemos el viernes dieciocho de diciembre, desde las nueve de la noche hasta la una de la madrugada. Esta celebración está pensada especialmente para los alumnos del curso. ¡Se vienen muchas sorpresas, así que vengan con ganas de sacarse fotos con sus amigos, pasarlo increíble y comer muy rico!',
+        imageJpg: 'tom_fiesta.jpg',
+        fallbackSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>`,
+        voice: '¡Hola! Los esperamos el viernes dieciocho de diciembre, de nueve de la noche a una de la madrugada, en una fiesta exclusiva para los alumnos del octavo básico A. ¡Habrá muchas sorpresas, fotos con amigos y comida muy rica!',
         html: `
           <div class="info-card-clean">
-            <strong>Fecha y Horario:</strong> Viernes 18 de diciembre, de 21:00 a 01:00 hrs.
+            <strong>Viernes 18 de diciembre • 21:00 a 01:00 hrs</strong><br />
+            Fiesta exclusiva para alumnos de 8° Básico A (apoderados dejan y retiran en el lugar).
           </div>
-          <div class="info-card-clean">
-            <strong>Modalidad Exclusiva Alumnos:</strong> Celebración pensada solo para los estudiantes de 8° Básico A (apoderados dejan y retiran en el recinto).
-          </div>
-          <p>¡Se vienen muchas sorpresas! Vayan preparados para sacarse fotografías con sus amigos, pasarla bien y comer muy rico.</p>
+          <p>¡Se vienen muchas sorpresas! Prepárense para sacarse fotos con sus amigos, bailar y comer muy rico.</p>
         `
       },
       'modal-dresscode': {
         title: 'Dress Code Semiformal',
-        iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>`,
-        voice: 'Para que disfruten y bailen con toda comodidad, el estilo de nuestra fiesta de graduación es semiformal. Las niñas pueden venir con un vestido cómodo que no sea largo de gala, o con un conjunto de pantalón muy lindo. Los niños pueden usar pantalón, incluso jeans sin rasgaduras, combinado con camisa y un blazer o chaleco sin mangas.',
+        imageJpg: 'tom_dresscode.jpg',
+        fallbackSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>`,
+        voice: 'El estilo es semiformal y cómodo para bailar. Las niñas pueden usar vestidos de gala con brillos, siempre que no sean largos para no tropezar al bailar, o conjunto de pantalón. Los niños pueden ir con pantalón o jeans sin rasgaduras, camisa y blazer o chaleco.',
         html: `
           <div class="info-card-clean">
-            <strong>Niñas:</strong> Vestido (no largo de gala) o conjunto de pantalón cómodo con estilo semiformal, ideal para moverse y bailar.
+            <strong>Niñas:</strong> Vestidos de gala con brillos o conjunto de pantalón, siempre <strong>no largos</strong> para bailar cómodas sin tropezar.
           </div>
           <div class="info-card-clean">
-            <strong>Niños:</strong> Pantalón (puede ser jeans sin rasgaduras ni roturas) combinado con camisa y blazer o chaleco sin mangas.
+            <strong>Niños:</strong> Pantalón (o jeans sin rasgaduras), camisa y blazer o chaleco sin mangas.
           </div>
         `
       },
       'modal-musica': {
         title: 'Playlist 8° Básico A',
-        iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
-        voice: '¡Queremos escuchar tus temas favoritos en la pista! Escribe tu nombre y la canción que no puede faltar esa noche, para sumarla directo a la playlist oficial del curso.',
+        imageJpg: 'tom_musica.jpg',
+        fallbackSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+        voice: '¡Arma la música de tu fiesta! Escribe tu nombre y la canción que quieres bailar para sumarla directo a la playlist del curso.',
         html: `
-          <p>Pide las canciones que quieres escuchar esa noche para armar la playlist oficial del curso:</p>
+          <p>Pide tus canciones favoritas para la playlist oficial del curso:</p>
           <input type="text" id="input-student-name" class="clean-input" placeholder="Tu nombre y apellido" />
-          <input type="text" id="input-song-request" class="clean-input" placeholder="Canción y artista favorito" />
+          <input type="text" id="input-song-request" class="clean-input" placeholder="Canción y artista" />
           <button type="button" class="primary-pill-action" id="btn-send-song">Enviar pedido por WhatsApp</button>
         `
       },
       'modal-consultas': {
         title: 'Consultas Directas',
-        iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
-        voice: '¿Tienes alguna duda sobre la fiesta de graduación? Escríbenos tu pregunta aquí mismo y te respondemos directo por WhatsApp con mucho gusto.',
+        imageJpg: 'tom_consultas.jpg',
+        fallbackSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+        voice: '¿Tienes alguna duda? Escríbenos aquí y te respondemos directo por WhatsApp.',
         html: `
-          <p>Si necesitas resolver alguna duda específica sobre la jornada, envíanos un mensaje directo:</p>
+          <p>Envíanos tu consulta directa por WhatsApp:</p>
           <input type="text" id="input-query-text" class="clean-input" placeholder="Escribe tu consulta aquí..." />
           <button type="button" class="primary-pill-action" id="btn-send-query">Consultar por WhatsApp</button>
         `
@@ -1386,6 +1417,21 @@
     const modalContent = document.getElementById('modal-content');
     const modalTopicIcon = document.getElementById('modal-topic-icon');
 
+    function renderModalVisual(data) {
+      modalTopicIcon.innerHTML = '';
+      if (data.imageJpg) {
+        const img = document.createElement('img');
+        img.src = data.imageJpg;
+        img.alt = data.title;
+        img.onerror = () => {
+          modalTopicIcon.innerHTML = data.fallbackSvg;
+        };
+        modalTopicIcon.appendChild(img);
+      } else {
+        modalTopicIcon.innerHTML = data.fallbackSvg;
+      }
+    }
+
     function openModal(key) {
       const data = MODALS_DATA[key];
       if (!data) return;
@@ -1394,7 +1440,7 @@
       audioEl.muted = true; // Silencia por completo la música de fondo mientras la ventana esté abierta
 
       modalTitle.textContent = data.title;
-      modalTopicIcon.innerHTML = data.iconSvg;
+      renderModalVisual(data);
       modalContent.innerHTML = data.html;
       backdrop.classList.add('active');
       speakText(data.voice);
