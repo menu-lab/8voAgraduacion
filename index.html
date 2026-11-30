@@ -29,6 +29,11 @@
       user-select: none;
     }
 
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
     html, body {
       width: 100%;
       height: 100%;
@@ -733,7 +738,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4.5%;
+      padding: 4%;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.28s ease;
@@ -746,17 +751,17 @@
 
     .modal-sheet {
       width: 100%;
-      max-height: 90dvh;
+      max-height: 92dvh;
       border-radius: 24px;
       background: var(--glass-bg-strong);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1.4px solid var(--gold-border);
       box-shadow: 0 24px 60px rgba(20, 28, 48, 0.22);
-      padding: 16px 16px;
+      padding: 15px 15px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       transform: translateY(16px) scale(0.97);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
@@ -810,19 +815,19 @@
 
     .topic-voice-banner {
       width: 100%;
-      border-radius: 18px;
+      border-radius: 16px;
       background: linear-gradient(135deg, rgba(235, 244, 255, 0.88), rgba(242, 239, 255, 0.84));
       border: 1px solid rgba(212, 175, 55, 0.55);
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 8px 11px;
+      gap: 11px;
+      padding: 8px 10px;
     }
 
     .topic-icon-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 15px;
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
       background: #ffffff;
       border: 1.3px solid rgba(212, 175, 55, 0.70);
       box-shadow: 0 6px 16px rgba(212, 175, 55, 0.14);
@@ -842,8 +847,8 @@
     }
 
     .topic-icon-box svg {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       stroke-width: 1.5;
     }
 
@@ -858,7 +863,7 @@
     }
 
     .character-speech-hint {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 300;
       color: var(--ink-secondary);
       line-height: 1.35;
@@ -867,7 +872,7 @@
     .modal-heading {
       font-family: 'Outfit', sans-serif;
       font-weight: 500;
-      font-size: 18.5px;
+      font-size: 18px;
       letter-spacing: 0.03em;
       color: var(--ink-primary);
     }
@@ -879,7 +884,7 @@
       color: var(--ink-secondary);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .modal-body-text strong {
@@ -933,47 +938,62 @@
     }
 
     /* =========================================================
-       ESTILOS DE LA TRIVIA MUSICAL FAMILIAR (235 PREGUNTAS)
+       ESTILOS DE LA TRIVIA MUSICAL FAMILIAR + DETENER + 15 ERRORES
     ========================================================= */
-    .family-invite-strip {
-      padding: 6px 10px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, rgba(255, 250, 232, 0.92), rgba(232, 243, 255, 0.90));
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      font-family: 'Outfit', sans-serif;
-      font-size: 11px;
-      font-weight: 500;
+    .family-rules-box {
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255, 250, 232, 0.94), rgba(232, 243, 255, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.8px;
+      font-weight: 400;
       color: var(--ink-primary);
-      text-align: center;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .trivia-hud {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 7px 11px;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 7px 10px;
       border-radius: 13px;
-      background: linear-gradient(135deg, rgba(26, 34, 56, 0.95), rgba(43, 56, 92, 0.95));
+      background: linear-gradient(135deg, rgba(26, 34, 56, 0.96), rgba(43, 56, 92, 0.96));
       color: #ffffff;
       font-family: 'Outfit', sans-serif;
       font-size: 11px;
     }
 
     .trivia-badge {
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(212, 175, 55, 0.24);
       border: 1px solid rgba(245, 217, 126, 0.65);
       color: #f5d97e;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+    }
+
+    .trivia-errors-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(252, 165, 165, 0.65);
+      color: #fecaca;
+      font-weight: 600;
+    }
+
+    .trivia-timer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .trivia-timer-bar-wrap {
-      width: 100%;
-      height: 7px;
+      flex: 1;
+      height: 8px;
       border-radius: 999px;
       background: rgba(26, 34, 56, 0.10);
       overflow: hidden;
@@ -990,9 +1010,24 @@
       background: linear-gradient(90deg, #dc2626, #f97316);
     }
 
+    .trivia-secs-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      min-width: 28px;
+      text-align: right;
+    }
+
+    .trivia-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
     .trivia-era-tag {
       display: inline-block;
-      align-self: flex-start;
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(212, 175, 55, 0.16);
@@ -1005,9 +1040,25 @@
       color: #8c6a16;
     }
 
+    .stop-game-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(158, 42, 59, 0.45);
+      background: rgba(255, 241, 242, 0.95);
+      color: #9e2a3b;
+      font-family: 'Outfit', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stop-game-chip:active {
+      transform: scale(0.96);
+    }
+
     .trivia-q-text {
       font-family: 'Outfit', sans-serif;
-      font-size: 15px;
+      font-size: 14.8px;
       font-weight: 500;
       color: var(--ink-primary);
       line-height: 1.32;
@@ -1016,12 +1067,12 @@
     .trivia-options-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6.5px;
     }
 
     .trivia-opt-btn {
       width: 100%;
-      padding: 9.5px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       border: 1.2px solid rgba(212, 175, 55, 0.55);
       background: rgba(255, 255, 255, 0.94);
@@ -1052,7 +1103,7 @@
     }
 
     .trivia-feedback-box {
-      padding: 8px 11px;
+      padding: 7px 11px;
       border-radius: 11px;
       font-size: 12px;
       font-weight: 500;
@@ -1064,14 +1115,61 @@
       display: block;
     }
 
+    /* Tarjeta de Felicitaciones al Subir de Nivel / Detener / Game Over */
+    .levelup-celebration-card {
+      padding: 14px 13px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.98), rgba(232, 243, 255, 0.96));
+      border: 2px solid #d4af37;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 9px;
+      animation: milestonePop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .levelup-trophy-badge {
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .levelup-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .levelup-desc {
+      font-size: 12.2px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      line-height: 1.42;
+    }
+
+    .levelup-next-note {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(26, 34, 56, 0.07);
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
     .trivia-claim-card {
-      padding: 11px 12px;
+      width: 100%;
+      padding: 10px 12px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(255, 250, 232, 0.95), rgba(232, 243, 255, 0.95));
-      border: 1.5px solid #d4af37;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.3px solid #d4af37;
       display: flex;
       flex-direction: column;
       gap: 7px;
+      text-align: left;
     }
 
     .gold-claim-btn {
@@ -1088,6 +1186,21 @@
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 5px 14px rgba(212, 175, 55, 0.35);
+    }
+
+    .secondary-outline-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.2px solid rgba(26, 34, 56, 0.25);
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -1642,11 +1755,7 @@
     }
 
     /* =====================================================================
-       6. BANCO DE 235 PREGUNTAS INTERGENERACIONALES PARA TODA LA FAMILIA
-       Incluye: Cultura Chilena (Los Tres, Los Bunkers, Sexual Democracia,
-       Leo Rey, Violeta Parra, Los Prisioneros, Los Jaivas), Rock Latino,
-       Época del Axé (La Che / Mekano), Elvis Presley, Queen, Guns N' Roses,
-       K-Pop, Escena Argentina (Trueno, Duki, Nicki Nicole, Wos) y Urbano Actual.
+       6. BANCO DE PREGUNTAS INTERGENERACIONALES PARA TODA LA FAMILIA
     ===================================================================== */
     const TRIVIA_BANK = [
       // --- CULTURA CHILENA IMPRESCINDIBLE (LOS TRES, BUNKERS, SEXUAL DEMOCRACIA, ETC.) ---
@@ -1795,7 +1904,7 @@
       ["En Familia", "¿Qué grupo sueco cantó 'Dancing Queen' y 'Mamma Mia'?", ["ABBA", "Daft Punk", "Coldplay"], 0],
       ["En Familia", "¿Qué banda británica entrega pulseras luminosas en sus conciertos y canta 'Viva La Vida'?", ["Coldplay", "Oasis", "Imagine Dragons"], 0],
       ["En Familia", "¿Qué cantante colombiano canta 'Hawái' y 'Felices los 4'?", ["Maluma", "J Balvin", "Camilo"], 0],
-      ["En Familia", "¿Qué cantante colombiana canta 'La Bachata'?", ["Manuel Turizo (colombiano)", "Carlos Vives", "Sebastián Yatra"], 0],
+      ["En Familia", "¿Qué cantante colombiano canta 'La Bachata'?", ["Manuel Turizo", "Carlos Vives", "Sebastián Yatra"], 0],
       ["En Familia", "¿Qué dúo cantó 'Danza Kuduro'?", ["Don Omar y Lucenzo", "Daddy Yankee y Luis Fonsi", "Wisin y Yandel"], 0],
       ["En Familia", "¿Qué canción de Daddy Yankee en 2004 llevó el reguetón a todo el planeta?", ["Gasolina", "Con Calma", "Dura"], 0],
       ["En Familia", "¿Qué canción de Los del Río puso a bailar a todo el mundo moviendo los brazos en los 90?", ["Macarena", "Aserejé", "La Bamba"], 0],
@@ -1819,27 +1928,35 @@
     ];
 
     /* =====================================================================
-       MOTOR DE TRIVIA CON NIVELES, TIEMPO ANTI-IA Y ENVÍO DE RÉCORD
+       MOTOR DE TRIVIA FAMILIAR:
+       - Tiempos cómodos sin asfixiar en niveles altos
+       - Pausa de descanso y felicitaciones al pasar de nivel
+       - Límite de 15 errores / no respondidas (Game Over y reinicio desde cero)
+       - Botón "Detener y enviar puntaje" disponible en cualquier momento
     ===================================================================== */
+    const MAX_WRONG_ALLOWED = 15;
+
     let triviaState = {
       active: false,
       usedIndices: new Set(),
       answeredCount: 0,
+      wrongCount: 0,
       score: 0,
       streak: 0,
       bestScore: Number(localStorage.getItem('gala8a_trivia_best') || 0),
       timerId: null,
-      timeLeft: 15,
-      maxTime: 15,
-      locked: false
+      timeLeft: 30,
+      maxTime: 30,
+      locked: false,
+      paused: false
     };
 
     function getLevelInfo(answeredCount) {
-      if (answeredCount < 10) return { level: 1, seconds: 15, label: 'Nivel 1 • Calentamiento (15s)' };
-      if (answeredCount < 20) return { level: 2, seconds: 12, label: 'Nivel 2 • Subiendo el Ritmo (12s)' };
-      if (answeredCount < 35) return { level: 3, seconds: 9,  label: 'Nivel 3 • Modo Fiesta (9s)' };
-      if (answeredCount < 55) return { level: 4, seconds: 7,  label: 'Nivel 4 • Experto Familiar (7s)' };
-      return { level: 5, seconds: 5, label: 'Nivel 5 • Relámpago Anti-IA (5s)' };
+      if (answeredCount < 10) return { level: 1, seconds: 30, label: 'Nivel 1 • En Familia (30s)' };
+      if (answeredCount < 20) return { level: 2, seconds: 25, label: 'Nivel 2 • Buen Ritmo (25s)' };
+      if (answeredCount < 35) return { level: 3, seconds: 22, label: 'Nivel 3 • Modo Fiesta (22s)' };
+      if (answeredCount < 55) return { level: 4, seconds: 19, label: 'Nivel 4 • Experto Familiar (19s)' };
+      return { level: 5, seconds: 16, label: 'Nivel 5 • Maestro Musical (16s)' };
     }
 
     function stopTriviaTimer() {
@@ -1854,9 +1971,11 @@
       triviaState.active = true;
       triviaState.usedIndices.clear();
       triviaState.answeredCount = 0;
+      triviaState.wrongCount = 0;
       triviaState.score = 0;
       triviaState.streak = 0;
       triviaState.locked = false;
+      triviaState.paused = false;
       renderNextTriviaQuestion();
     }
 
@@ -1872,9 +1991,157 @@
       return idx;
     }
 
+    function buildSubmitScoreCard(currentLevel) {
+      return `
+        <div class="trivia-claim-card">
+          <div style="font-size: 11.5px; color: #1a2238; font-weight: 500; line-height: 1.35;">
+            🏆 <strong>Puntaje de esta partida: ${triviaState.score} pts</strong> (Nivel ${currentLevel}).<br />
+            Escribe tu nombre y envía tu puntaje por los trofeos (1°, 2° y 3° lugar):
+          </div>
+          <input type="text" id="trivia-player-name" class="clean-input" placeholder="Tu nombre y apellido" />
+          <button type="button" class="gold-claim-btn" id="btn-claim-trivia">Enviar mi puntaje por WhatsApp</button>
+        </div>
+      `;
+    }
+
+    function bindSubmitScoreButton(currentLevel) {
+      const claimBtn = document.getElementById('btn-claim-trivia');
+      if (!claimBtn) return;
+      claimBtn.addEventListener('click', () => {
+        const playerName = document.getElementById('trivia-player-name').value.trim();
+        if (!playerName) {
+          alert('Escribe tu nombre y apellido para enviar tu puntaje.');
+          return;
+        }
+        const msg = encodeURIComponent(
+          `🏆 ¡Puntaje Trivia Familiar Graduación 8°A!\nParticipante: ${playerName}\nPuntaje logrado: ${triviaState.score} pts\nNivel alcanzado: ${currentLevel}\nPreguntas jugadas: ${triviaState.answeredCount} (Fallos: ${triviaState.wrongCount}/${MAX_WRONG_ALLOWED})`
+        );
+        window.open(`https://wa.me/${CONFIG.WHATSAPP_DJ}?text=${msg}`, '_blank');
+      });
+    }
+
+    // Pantalla de descanso y felicitaciones al pasar de nivel
+    function renderLevelUpCelebration(completedQuestions, completedLevel, nextLvl) {
+      stopTriviaTimer();
+      triviaState.paused = true;
+      const container = document.getElementById('trivia-stage');
+      if (!container) return;
+
+      const rect = confettiCanvas.getBoundingClientRect();
+      spawnConfetti(rect.left + rect.width * 0.5, rect.top + rect.height * 0.42, 36);
+
+      container.innerHTML = `
+        <div class="trivia-hud">
+          <span class="trivia-badge">¡Nivel ${completedLevel} Superado!</span>
+          <span>Puntaje: <strong>${triviaState.score} pts</strong></span>
+          <span class="trivia-errors-pill">Fallos: ${triviaState.wrongCount}/${MAX_WRONG_ALLOWED}</span>
+        </div>
+
+        <div class="levelup-celebration-card">
+          <div class="levelup-trophy-badge">🏆🎉</div>
+          <div class="levelup-title">¡Pasaste el Nivel ${completedLevel}!</div>
+          <p class="levelup-desc">
+            <strong>¡Felicitaciones!</strong> Llevas <strong>${triviaState.score} puntos</strong> acumulados. Sigue adelante jugando en familia para ganar los <strong>trofeos de 1°, 2° y 3° lugar</strong> en la fiesta.
+          </p>
+          <span class="levelup-next-note">Próximo paso: ${nextLvl.label}</span>
+          <button type="button" class="primary-pill-action" id="btn-continue-next-level">
+            ¡Estoy listo! Seguir al Nivel ${nextLvl.level}
+          </button>
+        </div>
+
+        ${buildSubmitScoreCard(completedLevel)}
+      `;
+
+      document.getElementById('btn-continue-next-level').addEventListener('click', () => {
+        triviaState.paused = false;
+        renderNextTriviaQuestion();
+      });
+
+      bindSubmitScoreButton(completedLevel);
+    }
+
+    // Pantalla cuando el jugador presiona "Detener" voluntariamente
+    function renderManualStopScreen() {
+      stopTriviaTimer();
+      triviaState.paused = true;
+      const container = document.getElementById('trivia-stage');
+      if (!container) return;
+
+      const lvl = getLevelInfo(triviaState.answeredCount);
+
+      container.innerHTML = `
+        <div class="trivia-hud">
+          <span class="trivia-badge">Juego Detenido</span>
+          <span>Puntaje: <strong>${triviaState.score} pts</strong></span>
+          <span class="trivia-errors-pill">Fallos: ${triviaState.wrongCount}/${MAX_WRONG_ALLOWED}</span>
+        </div>
+
+        <div class="levelup-celebration-card">
+          <div class="levelup-trophy-badge">⏸️🏅</div>
+          <div class="levelup-title">¡Hasta aquí llegaste!</div>
+          <p class="levelup-desc">
+            Acumulaste <strong>${triviaState.score} puntos</strong> en el <strong>Nivel ${lvl.level}</strong>. Recuerda que mientras más puntaje logres, más opciones tienes de ganar.
+          </p>
+        </div>
+
+        ${buildSubmitScoreCard(lvl.level)}
+
+        <button type="button" class="secondary-outline-btn" id="btn-resume-trivia">
+          ▶️ Volver y seguir sumando puntos
+        </button>
+      `;
+
+      bindSubmitScoreButton(lvl.level);
+
+      document.getElementById('btn-resume-trivia').addEventListener('click', () => {
+        triviaState.paused = false;
+        renderNextTriviaQuestion();
+      });
+    }
+
+    // Pantalla cuando se completan 15 respuestas incorrectas o no respondidas
+    function renderGameOverScreen() {
+      stopTriviaTimer();
+      triviaState.paused = true;
+      triviaState.active = false;
+      const container = document.getElementById('trivia-stage');
+      if (!container) return;
+
+      const lvl = getLevelInfo(triviaState.answeredCount);
+
+      container.innerHTML = `
+        <div class="trivia-hud">
+          <span class="trivia-badge">Partida Finalizada</span>
+          <span>Puntaje: <strong>${triviaState.score} pts</strong></span>
+          <span class="trivia-errors-pill">Fallos: ${MAX_WRONG_ALLOWED}/${MAX_WRONG_ALLOWED}</span>
+        </div>
+
+        <div class="levelup-celebration-card">
+          <div class="levelup-trophy-badge">🎯🏆</div>
+          <div class="levelup-title">¡Completaste los 15 fallos!</div>
+          <p class="levelup-desc">
+            El juego terminó con <strong>${triviaState.score} puntos</strong>. Envía tu puntaje ahora antes de volver a empezar desde cero:
+          </p>
+        </div>
+
+        ${buildSubmitScoreCard(lvl.level)}
+
+        <button type="button" class="primary-pill-action" id="btn-restart-from-zero">
+          🔄 Volver a iniciar desde cero
+        </button>
+      `;
+
+      bindSubmitScoreButton(lvl.level);
+
+      document.getElementById('btn-restart-from-zero').addEventListener('click', () => {
+        startTriviaSession();
+      });
+    }
+
     function renderNextTriviaQuestion() {
       stopTriviaTimer();
       triviaState.locked = false;
+      triviaState.paused = false;
 
       const container = document.getElementById('trivia-stage');
       if (!container) return;
@@ -1892,24 +2159,29 @@
         [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
       }
 
-      const canClaimPrize = triviaState.answeredCount >= 20;
-
       container.innerHTML = `
-        <div class="family-invite-strip">
-          👨‍👩‍👧‍👦 <strong>Trivia para TODA LA FAMILIA:</strong> atraviesa generaciones. ¡Pídele ayuda a tus papás y abuelos!
+        <div class="family-rules-box">
+          👨‍👩‍👧‍👦 <strong>Juega en familia:</strong> Puedes fallar hasta <strong>15 veces</strong> (incorrectas o sin responder). Al llegar a 15 termina el juego y deberás partir desde cero. ¡Mientras más puntaje, más ganas!
         </div>
 
         <div class="trivia-hud">
           <span class="trivia-badge">${lvl.label}</span>
-          <span>Jugadas: <strong>${triviaState.answeredCount}/${TRIVIA_BANK.length}</strong></span>
           <span>Pts: <strong>${triviaState.score}</strong></span>
+          <span class="trivia-errors-pill">Fallos: ${triviaState.wrongCount}/${MAX_WRONG_ALLOWED}</span>
         </div>
 
-        <div class="trivia-timer-bar-wrap">
-          <div class="trivia-timer-fill" id="trivia-timer-fill" style="width: 100%;"></div>
+        <div class="trivia-timer-row">
+          <div class="trivia-timer-bar-wrap">
+            <div class="trivia-timer-fill" id="trivia-timer-fill" style="width: 100%;"></div>
+          </div>
+          <span class="trivia-secs-text" id="trivia-secs-text">${lvl.seconds}s</span>
         </div>
 
-        <span class="trivia-era-tag">${era} • Racha x${triviaState.streak}</span>
+        <div class="trivia-meta-line">
+          <span class="trivia-era-tag">${era} • Pregunta #${triviaState.answeredCount + 1}</span>
+          <button type="button" class="stop-game-chip" id="btn-stop-trivia">⏹ Detener y enviar puntaje</button>
+        </div>
+
         <div class="trivia-q-text">${questionText}</div>
 
         <div class="trivia-options-list" id="trivia-options-list">
@@ -1921,59 +2193,56 @@
         </div>
 
         <div class="trivia-feedback-box" id="trivia-feedback"></div>
-
-        ${canClaimPrize ? `
-          <div class="trivia-claim-card">
-            <div style="font-size: 11.5px; color: #1a2238; font-weight: 500;">
-              🏆 ¡Superaste las 20 preguntas! Récord histórico: <strong>${Math.max(triviaState.score, triviaState.bestScore)} pts</strong>. Sigue sumando puntos o envía tu récord para el premio:
-            </div>
-            <input type="text" id="trivia-player-name" class="clean-input" placeholder="Tu nombre y apellido" />
-            <button type="button" class="gold-claim-btn" id="btn-claim-trivia">Enviar mi puntaje por WhatsApp</button>
-          </div>
-        ` : `
-          <div style="font-size: 11px; color: #64748b; text-align: center;">
-            Responde <strong>${20 - triviaState.answeredCount} preguntas más</strong> para desbloquear el envío de puntaje por el premio.
-          </div>
-        `}
       `;
+
+      document.getElementById('btn-stop-trivia').addEventListener('click', () => {
+        renderManualStopScreen();
+      });
 
       container.querySelectorAll('.trivia-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (triviaState.locked) return;
+          if (triviaState.locked || triviaState.paused) return;
           handleTriviaAnswer(btn, btn.dataset.correct === '1');
         });
       });
 
-      const claimBtn = document.getElementById('btn-claim-trivia');
-      if (claimBtn) {
-        claimBtn.addEventListener('click', () => {
-          const playerName = document.getElementById('trivia-player-name').value.trim();
-          if (!playerName) {
-            alert('Escribe tu nombre y apellido para registrar tu puntaje.');
-            return;
-          }
-          const finalRecord = Math.max(triviaState.score, triviaState.bestScore);
-          const msg = encodeURIComponent(
-            `🏆 ¡Récord Trivia Familiar Graduación 8°A!\nParticipante: ${playerName}\nPuntaje: ${finalRecord} pts\nPreguntas jugadas: ${triviaState.answeredCount}/${TRIVIA_BANK.length}\nNivel alcanzado: ${lvl.level}`
-          );
-          window.open(`https://wa.me/${CONFIG.WHATSAPP_DJ}?text=${msg}`, '_blank');
-        });
-      }
-
       const fillEl = document.getElementById('trivia-timer-fill');
+      const secsEl = document.getElementById('trivia-secs-text');
       const stepMs = 100;
       triviaState.timerId = setInterval(() => {
-        if (triviaState.locked || !isModalOpen) return;
+        if (triviaState.locked || triviaState.paused || !isModalOpen) return;
         triviaState.timeLeft = Math.max(0, +(triviaState.timeLeft - 0.1).toFixed(1));
         const pct = (triviaState.timeLeft / triviaState.maxTime) * 100;
         if (fillEl) {
           fillEl.style.width = `${pct}%`;
-          if (pct <= 35) fillEl.classList.add('danger');
+          if (pct <= 28) fillEl.classList.add('danger');
+        }
+        if (secsEl) {
+          secsEl.textContent = `${Math.ceil(triviaState.timeLeft)}s`;
         }
         if (triviaState.timeLeft <= 0) {
           handleTriviaTimeout();
         }
       }, stepMs);
+    }
+
+    function advanceAfterQuestion() {
+      if (!isModalOpen || !triviaState.active) return;
+
+      // Si alcanzó los 15 fallos/no respondidas, termina el juego
+      if (triviaState.wrongCount >= MAX_WRONG_ALLOWED) {
+        renderGameOverScreen();
+        return;
+      }
+
+      // Cada 10 preguntas jugadas (10, 20, 30, 40...), detiene y felicita por pasar de nivel
+      if (triviaState.answeredCount > 0 && triviaState.answeredCount % 10 === 0) {
+        const completedLvl = Math.floor(triviaState.answeredCount / 10);
+        const nextLvl = getLevelInfo(triviaState.answeredCount);
+        renderLevelUpCelebration(triviaState.answeredCount, completedLvl, nextLvl);
+      } else {
+        renderNextTriviaQuestion();
+      }
     }
 
     function handleTriviaAnswer(selectedBtn, isCorrect) {
@@ -1990,7 +2259,7 @@
       triviaState.answeredCount++;
 
       if (isCorrect) {
-        const speedBonus = Math.round(triviaState.timeLeft * 5);
+        const speedBonus = Math.round(triviaState.timeLeft * 3);
         const streakBonus = triviaState.streak * 10;
         const gained = 100 + speedBonus + streakBonus;
         triviaState.score += gained;
@@ -2003,21 +2272,18 @@
 
         fb.style.background = '#dcfce7';
         fb.style.color = '#14532d';
-        fb.textContent = `¡Correcto! +${gained} pts (Bono rapidez +${speedBonus})`;
+        fb.textContent = `¡Excelente! +${gained} pts (Bono rapidez +${speedBonus})`;
       } else {
         selectedBtn.classList.add('wrong');
         triviaState.streak = 0;
+        triviaState.wrongCount++;
         fb.style.background = '#fee2e2';
         fb.style.color = '#7f1d1d';
-        fb.textContent = '¡Casi! Se reinicia la racha, ¡vamos con la siguiente!';
+        fb.textContent = `¡Incorrecta! Llevas ${triviaState.wrongCount} de ${MAX_WRONG_ALLOWED} fallos permitidos.`;
       }
 
       fb.classList.add('show');
-      setTimeout(() => {
-        if (isModalOpen && triviaState.active) {
-          renderNextTriviaQuestion();
-        }
-      }, 1150);
+      setTimeout(advanceAfterQuestion, 1150);
     }
 
     function handleTriviaTimeout() {
@@ -2031,19 +2297,16 @@
 
       triviaState.answeredCount++;
       triviaState.streak = 0;
+      triviaState.wrongCount++;
 
       if (fb) {
         fb.style.background = '#fef3c7';
         fb.style.color = '#92400e';
-        fb.textContent = '⏱️ ¡Se acabó el tiempo! Sin ayuda de IA, ¡más rápido en la próxima!';
+        fb.textContent = `⏱️ ¡Sin responder! Llevas ${triviaState.wrongCount} de ${MAX_WRONG_ALLOWED} fallos permitidos.`;
         fb.classList.add('show');
       }
 
-      setTimeout(() => {
-        if (isModalOpen && triviaState.active) {
-          renderNextTriviaQuestion();
-        }
-      }, 1250);
+      setTimeout(advanceAfterQuestion, 1200);
     }
 
     /* =====================================================================
@@ -2228,8 +2491,8 @@
         title: 'Trivia Musical en Familia',
         imageJpg: 'tom_musica.jpg',
         fallbackSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-        voice: '¡Esta es una trivia para toda la familia porque atraviesa generaciones! Juega junto a tus papás y abuelos: desde Elvis, Los Tres y el Axé, hasta el K-Pop, Trueno y lo actual. ¡Supera las veinte preguntas y envía tu puntaje por el premio!',
-        html: `<div id="trivia-stage" style="display: flex; flex-direction: column; gap: 8px;"></div>`
+        voice: '¡Juega en familia! Puedes perder hasta quince veces; si llegas a quince fallos termina el juego y debes partir desde cero. También puedes detenerte cuando quieras para enviar tu puntaje. ¡Mientras más puntaje, más ganas!',
+        html: `<div id="trivia-stage" style="display: flex; flex-direction: column; gap: 7px;"></div>`
       },
       'modal-consultas': {
         title: 'Consultas Directas',
