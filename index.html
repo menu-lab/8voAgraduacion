@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es-CL">
 <head>
@@ -747,17 +746,17 @@
 
     .modal-sheet {
       width: 100%;
-      max-height: 89dvh;
+      max-height: 90dvh;
       border-radius: 24px;
       background: var(--glass-bg-strong);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1.4px solid var(--gold-border);
       box-shadow: 0 24px 60px rgba(20, 28, 48, 0.22);
-      padding: 18px 16px;
+      padding: 16px 16px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       transform: translateY(16px) scale(0.97);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
@@ -817,12 +816,12 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 9px 11px;
+      padding: 8px 11px;
     }
 
     .topic-icon-box {
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       border-radius: 15px;
       background: #ffffff;
       border: 1.3px solid rgba(212, 175, 55, 0.70);
@@ -862,13 +861,13 @@
       font-size: 11.5px;
       font-weight: 300;
       color: var(--ink-secondary);
-      line-height: 1.38;
+      line-height: 1.35;
     }
 
     .modal-heading {
       font-family: 'Outfit', sans-serif;
       font-weight: 500;
-      font-size: 19px;
+      font-size: 18.5px;
       letter-spacing: 0.03em;
       color: var(--ink-primary);
     }
@@ -934,8 +933,21 @@
     }
 
     /* =========================================================
-       ESTILOS DE LA TRIVIA MUSICAL INTERGENERACIONAL (200 PREGUNTAS)
+       ESTILOS DE LA TRIVIA MUSICAL FAMILIAR (235 PREGUNTAS)
     ========================================================= */
+    .family-invite-strip {
+      padding: 6px 10px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 250, 232, 0.92), rgba(232, 243, 255, 0.90));
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      text-align: center;
+      line-height: 1.3;
+    }
+
     .trivia-hud {
       display: flex;
       align-items: center;
@@ -946,7 +958,7 @@
       background: linear-gradient(135deg, rgba(26, 34, 56, 0.95), rgba(43, 56, 92, 0.95));
       color: #ffffff;
       font-family: 'Outfit', sans-serif;
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
     .trivia-badge {
@@ -956,7 +968,7 @@
       border: 1px solid rgba(245, 217, 126, 0.65);
       color: #f5d97e;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     .trivia-timer-bar-wrap {
@@ -995,7 +1007,7 @@
 
     .trivia-q-text {
       font-family: 'Outfit', sans-serif;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--ink-primary);
       line-height: 1.32;
@@ -1009,7 +1021,7 @@
 
     .trivia-opt-btn {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9.5px 12px;
       border-radius: 12px;
       border: 1.2px solid rgba(212, 175, 55, 0.55);
       background: rgba(255, 255, 255, 0.94);
@@ -1176,7 +1188,7 @@
         </span>
       </button>
 
-      <!-- Fila Dual: Playlist + Trivia Musical con Premio -->
+      <!-- Fila Dual: Playlist + Trivia Musical Familiar -->
       <div class="dual-btn-row">
         <button class="glass-action-btn" data-modal="modal-musica">
           <div class="btn-left-group">
@@ -1197,7 +1209,7 @@
             </div>
             <div class="btn-text-group">
               <span class="btn-title">Trivia Música</span>
-              <span class="btn-subtitle">¡Juega por premio!</span>
+              <span class="btn-subtitle">¡En familia por premio!</span>
             </div>
           </div>
         </button>
@@ -1630,215 +1642,180 @@
     }
 
     /* =====================================================================
-       6. BANCO DE 200 PREGUNTAS INTERGENERACIONALES DE MÚSICA (SIN REPETIR)
-       Formato compacto: [Época, Pregunta, [Opt0, Opt1, Opt2], ÍndiceCorrecto]
+       6. BANCO DE 235 PREGUNTAS INTERGENERACIONALES PARA TODA LA FAMILIA
+       Incluye: Cultura Chilena (Los Tres, Los Bunkers, Sexual Democracia,
+       Leo Rey, Violeta Parra, Los Prisioneros, Los Jaivas), Rock Latino,
+       Época del Axé (La Che / Mekano), Elvis Presley, Queen, Guns N' Roses,
+       K-Pop, Escena Argentina (Trueno, Duki, Nicki Nicole, Wos) y Urbano Actual.
     ===================================================================== */
     const TRIVIA_BANK = [
-      // --- NUEVA OLA Y CLÁSICOS DE ABUELOS / PAPÁS (1 - 65) ---
-      ["Nueva Ola", "¿Qué fue 'La Nueva Ola' en Chile?", ["Un club de surf en Pichilemu", "El tsunami de Valdivia de 1960", "Un movimiento musical juvenil de los años 60"], 2],
-      ["Nueva Ola", "¿Qué artista chileno cantó el clásico 'El Rock del Mundial' en 1962?", ["Los Ramblers", "Los Prisioneros", "Kidd Voodoo"], 0],
-      ["Nueva Ola", "¿Qué cantante de la Nueva Ola era apodado 'El Rey' y cantó 'Tu Cariño Se Me Va'?", ["Buddy Richard", "Daddy Yankee", "Chayanne"], 0],
+      // --- CULTURA CHILENA IMPRESCINDIBLE (LOS TRES, BUNKERS, SEXUAL DEMOCRACIA, ETC.) ---
+      ["Cultura Chilena", "¿Qué banda chilena de Concepción compuso 'La Torre de Babel' y 'Déjate Caer'?", ["Los Tres", "Los Bunkers", "La Ley"], 0],
+      ["Cultura Chilena", "¿Cómo se llama el vocalista y líder histórico de Los Tres?", ["Álvaro Henríquez", "Jorge González", "Beto Cuevas"], 0],
+      ["Cultura Chilena", "¿Qué canción de Los Tres dice 'La espada y la pared, entre tú y yo'?", ["La Espada y la Pared", "He Barrido el Sol", "Un Amor Violento"], 0],
+      ["Cultura Chilena", "¿Qué disco acústico de Los Tres grabado en Miami se volvió un clásico absoluto del rock chileno?", ["Los Tres MTV Unplugged", "Fome", "La Sangre en el Cuerpo"], 0],
+      ["Cultura Chilena", "¿Qué famoso baile típico chileno revive Los Tres en su disco MTV Unplugged con cuecas choras?", ["La Cueca Chora (con Roberto Parra)", "El Tango", "La Guaracha"], 0],
+      ["Cultura Chilena", "¿Qué banda chilena oriunda de Concepción canta 'Llueve Sobre la Ciudad' y 'Ven Aquí'?", ["Los Bunkers", "Los Tres", "Lucybell"], 0],
+      ["Cultura Chilena", "¿Qué canción de Los Bunkers menciona 'Bailando solo en la oscuridad'?", ["Bailando Solo", "Miño", "Nada Nuevo Bajo el Sol"], 0],
+      ["Cultura Chilena", "¿Qué álbum de Los Bunkers rinde homenaje completo a las canciones de Silvio Rodríguez?", ["Música Libre", "La Culpa", "Barrio Estación"], 0],
+      ["Cultura Chilena", "¿En qué estadio histórico de Santiago hicieron Los Bunkers dos conciertos multitudinarios en 2024?", ["Estadio Nacional", "Estadio Monumental", "Estadio Santa Laura"], 0],
+      ["Cultura Chilena", "¿Qué banda chilena de Valdivia se hizo famosa con el humor y rock de 'Profanador de Cunas'?", ["Sexual Democracia", "Chancho en Piedra", "Sinergia"], 0],
+      ["Cultura Chilena", "¿Qué canción de Sexual Democracia dice 'Los bomberos chicos buenos'?", ["Los Bomberos", "Macondo", "Regionalización"], 0],
+      ["Cultura Chilena", "¿Cómo se llamaba el carismático vocalista de Sexual Democracia?", ["Miguel Barriga", "Pato Pimienta", "Felipe Avello"], 0],
+      ["Cultura Chilena", "¿Qué clásico de Sexual Democracia menciona el pueblo ficticio de Gabriel García Márquez?", ["Macondo", "Comala", "Pelotillehue"], 0],
+      ["Cultura Chilena", "¿Qué banda chilena compuso 'El Baile de los Que Sobran' y 'Tren al Sur'?", ["Los Prisioneros", "Los Jaivas", "Illapu"], 0],
+      ["Cultura Chilena", "¿De qué comuna de Santiago salieron Los Prisioneros?", ["San Miguel", "Providencia", "Maipú"], 0],
+      ["Cultura Chilena", "¿Qué banda chilena musicalizó el poema 'Alturas de Machu Picchu' de Pablo Neruda?", ["Los Jaivas", "Quilapayún", "Inti-Illimani"], 0],
+      ["Cultura Chilena", "¿Qué canción de Los Jaivas dice 'Mira niñita, te voy a llevar a ver...'?", ["Mira Niñita", "Todos Juntos", "Sube a Nacer Conmigo Hermano"], 0],
+      ["Cultura Chilena", "¿Qué folclorista chilena compuso 'Gracias a la Vida' y 'Volver a los 17'?", ["Violeta Parra", "Gabriela Mistral", "Margot Loyola"], 0],
+      ["Cultura Chilena", "¿Qué cantautor chileno compuso 'Te Recuerdo Amanda' y 'El Derecho de Vivir en Paz'?", ["Víctor Jara", "Patricio Manns", "Rolando Alarcón"], 0],
+      ["Cultura Chilena", "¿Qué banda chilena liderada por Beto Cuevas cantó 'El Duelo' y 'Aquí'?", ["La Ley", "Lucybell", "Saiko"], 0],
+      ["Cultura Chilena", "¿Qué banda chilena canta 'Mataz' y 'Cuando Respiro en Tu Boca'?", ["Lucybell", "Glup!", "De Saloon"], 0],
+      ["Cultura Chilena", "¿Qué banda chilena de funk-rock creó a 'Juanito' y usa chanchitos de greda como símbolo?", ["Chancho en Piedra", "Los Tetas", "Papanegro"], 0],
+      ["Cultura Chilena", "¿Qué banda chilena canta 'Freebola' y 'Enamorado de Ti'?", ["Glup!", "Tronic", "Gufi"], 0],
+      ["Cultura Chilena", "¿Qué banda chilena canta 'Mi Señora' y 'Te Enojai por Todo'?", ["Sinergia", "Los Mox", "Los Miserables"], 0],
+      ["Cultura Chilena", "¿Qué banda punk-rock chilena canta 'Combo Final' y tiene a 'Rigo' como baterista animado?", ["Tronic", "Gufi", "BBS Paranoicos"], 0],
+      ["Cultura Chilena", "¿Qué banda chilena canta 'Mejor Muertos' y 'Por Ella'?", ["Gufi", "Kudai", "Difuntos Correa"], 0],
+      ["Cultura Chilena", "¿Qué grupo pop chileno cantó 'Sin Despertar' y 'Escapar'?", ["Kudai", "Supernova", "Stereo 3"], 0],
+      ["Cultura Chilena", "¿Qué dúo chileno cantó 'Miénteme Una Vez' y 'Juana María'?", ["Los Vásquez", "Los Bunkers", "Zúmbale Primo"], 0],
+      ["Cultura Chilena", "¿Qué cantante chilena ganó múltiples Grammy Latinos y cantó 'Tu Falta de Querer'?", ["Mon Laferte", "Cami", "Francisca Valenzuela"], 0],
+      ["Cultura Chilena", "¿Qué serie infantil chilena creó hits como 'Yo Nunca Vi Televisión' y 'Mi Equilibrio Espiritual'?", ["31 Minutos", "Cachureos", "Diego y Glot"], 0],
+
+      // --- CUMBIA CHILENA, LEO REY Y ÉPOCA DEL AXÉ (LA CHE / MEKANO) ---
+      ["Baile y Cumbia", "¿De qué famosa banda tropical chilena fue vocalista Leo Rey?", ["La Noche", "Noche de Brujas", "Américo"], 0],
+      ["Baile y Cumbia", "¿Qué éxito de Leo Rey y La Noche dice 'Que nadie se entere que nos queremos'?", ["Que Nadie Se Entere", "El Embrujo", "Loca"], 0],
+      ["Baile y Cumbia", "¿Con qué icónico juego de pelea era campeón nacional Leo Rey además de cantar?", ["Mortal Kombat", "FIFA", "Street Fighter"], 0],
+      ["Baile y Cumbia", "¿Qué canción de La Noche con Leo Rey dice 'Es el amor, que llega así de esta manera'?", ["Es el Amor", "Mal Amor", "Rico y Suave"], 0],
+      ["Baile y Cumbia", "¿Qué cantante chileno de cumbia hizo famoso 'El Embrujo' y 'Que Levante la Mano'?", ["Américo", "Leo Rey", "Kanela"], 0],
+      ["Baile y Cumbia", "¿Qué grupo de cumbia chilena canta 'Me Gusta Todo de Ti'?", ["Noche de Brujas", "Chico Trujillo", "Santaferia"], 0],
+      ["Baile y Cumbia", "¿Qué banda de cumbia chilena canta 'Loca' y 'La Medallita'?", ["Chico Trujillo", "Villa Cariño", "La Combo Tortuga"], 0],
+      ["Baile y Cumbia", "¿Qué banda de cumbia casera chilena canta 'Algún Día Volverás'?", ["Santaferia", "Zúmbale Primo", "Garras de Amor"], 0],
+      ["Baile y Cumbia", "¿Qué legendaria voz chilena cantaba 'Un Año Más' y 'La Piragua'?", ["Tommy Rey", "Buddy Richard", "Luis Dimas"], 0],
+      ["Época del Axé", "¿Cómo se llamaba el ritmo brasileño que volvió loco a todo Chile en los años 2000 ('La Che')?", ["Axé", "Lambada", "Samba Pagode"], 0],
+      ["Época del Axé", "¿Qué programa juvenil de televisión popularizó el baile del Axé cada tarde en Chile?", ["Mekano", "Extra Jóvenes", "Yingo"], 0],
+      ["Época del Axé", "¿Qué grupo brasileño de Axé estaba integrado por Flaviana, Bruno, Jociney, Jefferson y Francini?", ["Axé Bahía", "Porto Seguro", "Café con Leche"], 0],
+      ["Época del Axé", "¿Cuál de estas canciones es uno de los mayores hits de Axé Bahía?", ["Beso en la Boca (Beijo na Boca)", "Gasolina", "Aserejé"], 0],
+      ["Época del Axé", "¿Qué otro grupo brasileño compitió en Chile con Axé Bahía cantando 'Bailar de a Dos'?", ["Porto Seguro", "Tchakabum", "É o Tchan!"], 0],
+      ["Época del Axé", "¿Qué canción de la época del Axé decía 'Onda, onda, olha a onda'?", ["Onda Onda (Tchakabum)", "Danza Kuduro", "Macarena"], 0],
+      ["Época del Axé", "¿Qué paso caracterizaba los bailes de Axé en los cumpleaños y colegios de los 2000?", ["Coreografías grupales sincronizadas con saltos y manos arriba", "Bailar vals en pareja", "Hacer breakdance en el suelo"], 0],
+      ["Época del Axé", "¿Qué canción de Porto Seguro decía 'Danza la manivela'?", ["La Manivela", "La Bicicleta", "La Gasolina"], 0],
+
+      // --- ROCK LATINO FUNDAMENTAL ---
+      ["Rock Latino", "¿Qué banda argentina liderada por Gustavo Cerati compuso 'De Música Ligera' y 'Persiana Americana'?", ["Soda Stereo", "Enanitos Verdes", "Los Rodríguez"], 0],
+      ["Rock Latino", "¿Qué famosa frase dijo Gustavo Cerati al despedir el concierto de Soda Stereo en 1997?", ["¡Gracias totales!", "¡Hasta la vista baby!", "¡Que viva el rock!"], 0],
+      ["Rock Latino", "¿Qué leyenda del rock argentino usa bigote bicolor y compuso 'Nos Siguen Pegando Abajo'?", ["Charly García", "Fito Páez", "Andrés Calamaro"], 0],
+      ["Rock Latino", "¿Qué cantautor rosarino compuso 'El Amor Después del Amor' y 'Mariposa Tecknicolor'?", ["Fito Páez", "Luis Alberto Spinetta", "León Gieco"], 0],
+      ["Rock Latino", "¿Qué banda argentina canta 'Lamento Boliviano' y 'La Muralla Verde'?", ["Enanitos Verdes", "Virus", "Rata Blanca"], 0],
+      ["Rock Latino", "¿Qué banda argentina liderada por Vicentico canta 'Matador' y 'Vasos Vacíos'?", ["Los Fabulosos Cadillacs", "Los Auténticos Decadentes", "Bersuit Vergarabat"], 0],
+      ["Rock Latino", "¿Qué banda argentina festiva canta 'La Guitarra' y 'Loco (Tu Forma de Ser)'?", ["Los Auténticos Decadentes", "Miranda!", "Babasonicos"], 0],
+      ["Rock Latino", "¿Qué banda mexicana liderada por Fher Olvera canta 'Rayando el Sol' y 'Clavado en un Bar'?", ["Maná", "Caifanes", "Molotov"], 0],
+      ["Rock Latino", "¿Qué banda mexicana de culto canta 'La Célula Que Explota' y 'Afuera'?", ["Caifanes", "Café Tacvba", "Zoé"], 0],
+      ["Rock Latino", "¿Qué banda mexicana canta 'Eres' y 'Ingrata'?", ["Café Tacvba", "Maná", "El Tri"], 0],
+      ["Rock Latino", "¿Qué banda española liderada por Enrique Bunbury cantó 'Entre Dos Tierras'?", ["Héroes del Silencio", "La Unión", "Duncan Dhu"], 0],
+      ["Rock Latino", "¿Qué banda colombiana liderada por Andrea Echeverri canta 'Bolero Falaz' y 'Baracunatana'?", ["Aterciopelados", "Bomba Estéreo", "Monsieur Periné"], 0],
+      ["Rock Latino", "¿Qué cantautor argentino compuso 'Flaca' y 'Mil Horas'?", ["Andrés Calamaro", "Gustavo Cerati", "Charly García"], 0],
+      ["Rock Latino", "¿Qué banda argentina de synth-pop canta 'Don' ('Es un solo...')?", ["Miranda!", "Tan Biónica", "Airbag"], 0],
+      ["Rock Latino", "¿Qué banda uruguaya canta 'A las Nueve' y 'Chau'?", ["No Te Va Gustar", "El Cuarteto de Nos", "La Vela Puerca"], 0],
+
+      // --- LEYENDAS MUNDIALES (ELVIS, QUEEN, GUNS N' ROSES, MICHAEL JACKSON) + TOQUE DE NUEVA OLA ---
+      ["Leyendas", "¿Quién fue conocido mundialmente como 'El Rey del Rock and Roll'?", ["Elvis Presley", "Michael Jackson", "Freddie Mercury"], 0],
+      ["Leyendas", "¿Qué canción de Elvis Presley dice 'You ain't nothin' but a hound dog' o 'Jailhouse Rock'?", ["Jailhouse Rock", "Thriller", "Yesterday"], 0],
+      ["Leyendas", "¿En qué famosa mansión de Memphis vivió Elvis Presley?", ["Graceland", "Neverland", "Abbey Road"], 0],
+      ["Leyendas", "¿Qué movimiento característico de piernas hacía Elvis Presley que escandalizaba en los años 50?", ["Mover las caderas y piernas al ritmo del rock", "Girar sobre la cabeza", "Saltar en un pie"], 0],
+      ["Leyendas", "¿Qué banda liderada por Axl Rose cantó 'Sweet Child O' Mine' y 'Welcome to the Jungle'?", ["Guns N' Roses", "Metallica", "Nirvana"], 0],
+      ["Leyendas", "¿Qué accesorio icónico usaba siempre Slash, guitarrista de Guns N' Roses?", ["Un sombrero de copa negro y rulos", "Un casco espacial", "Una gorra de béisbol"], 0],
+      ["Leyendas", "¿Quién fue el inolvidable vocalista de Queen que cantó 'Bohemian Rhapsody'?", ["Freddie Mercury", "Elton John", "David Bowie"], 0],
+      ["Leyendas", "¿Qué canción de Queen empieza con dos golpes de pie y un aplauso ('Boom-boom-clap')?", ["We Will Rock You", "Don't Stop Me Now", "Radio Ga Ga"], 0],
+      ["Leyendas", "¿Cómo se llama el paso de baile donde Michael Jackson caminaba hacia adelante deslizándose hacia atrás?", ["Moonwalk", "Robot Dance", "Paso del Axé"], 0],
+      ["Leyendas", "¿Qué álbum de Michael Jackson tiene una chaqueta roja y zombis bailando?", ["Thriller", "Bad", "Off the Wall"], 0],
+      ["Leyendas", "¿Qué banda británica cruzó un paso de cebra en la portada de 'Abbey Road'?", ["The Beatles", "The Rolling Stones", "Oasis"], 0],
+      ["Leyendas", "¿Qué banda grunge lideró Kurt Cobain con el hit 'Smells Like Teen Spirit'?", ["Nirvana", "Pearl Jam", "Soundgarden"], 0],
+      ["Leyendas", "¿Qué banda australiana toca 'Highway to Hell' y 'Thunderstruck'?", ["AC/DC", "Bon Jovi", "U2"], 0],
+      ["Leyendas", "¿Qué banda cantó 'Livin' on a Prayer' y 'It's My Life'?", ["Bon Jovi", "Aerosmith", "Kiss"], 0],
+      ["Leyendas", "¿Quién era conocida como 'La Reina del Pop' en los años 80?", ["Madonna", "Cyndi Lauper", "Whitney Houston"], 0],
+      ["Nueva Ola", "¿Qué fue 'La Nueva Ola' en Chile en los años 60?", ["Un movimiento musical juvenil de rock y baladas", "Un equipo de surf en Pichilemu", "El maremoto de 1960"], 0],
+      ["Nueva Ola", "¿Qué grupo chileno cantó 'El Rock del Mundial' para el Mundial de Chile 1962?", ["Los Ramblers", "Los Prisioneros", "Los Tres"], 0],
+      ["Nueva Ola", "¿Qué cantante de la Nueva Ola chilena interpretó 'Tu Cariño Se Me Va'?", ["Buddy Richard", "Luis Miguel", "Chayanne"], 0],
       ["Nueva Ola", "¿Cómo se llamaba la cantante chilena intérprete de 'Baño de Mar a Medianoche'?", ["Cecilia, la Incomparable", "Mon Laferte", "Paloma Mami"], 0],
-      ["Nueva Ola", "¿Qué grupo chileno emocionó a toda América con 'Y Volveré'?", ["Los Ángeles Negros", "Los Bunkers", "Chancho en Piedra"], 0],
-      ["Nueva Ola", "¿Quién interpretó el hit sesentero 'Penas Juveniles'?", ["Luis Dimas", "Marcianeke", "Luis Miguel"], 0],
-      ["Nueva Ola", "¿Qué instrumento tocaba Peter Rock en sus presentaciones?", ["Guitarra eléctrica", "Gaita escocesa", "Arpa paraguaya"], 0],
-      ["Nueva Ola", "¿Qué canción de Cecilia dice 'Aleluya, aleluya' con su icónico estilo?", ["Aleluya", "Tusa", "La Bicicleta"], 0],
-      ["Nueva Ola", "¿De qué ciudad chilena eran originarios Los Ángeles Negros?", ["San Carlos", "Arica", "Punta Arenas"], 0],
-      ["Nueva Ola", "¿Qué programa de TV lanzó a muchos ídolos de la Nueva Ola chilena?", ["Sábados Gigantes y El Show de Luis Dimas", "Rojo Fama Contrafama", "31 Minutos"], 0],
-      ["Clásicos", "¿Qué banda liderada por Axl Rose cantó 'Sweet Child O' Mine'?", ["Guns N' Roses", "Metallica", "Coldplay"], 0],
-      ["Clásicos", "¿Qué accesorio usaba siempre Slash, guitarrista de Guns N' Roses?", ["Un sombrero de copa negro", "Un casco de astronauta", "Una corona de flores"], 0],
-      ["Clásicos", "¿Cuál de estas canciones NO es de Guns N' Roses?", ["November Rain", "Welcome to the Jungle", "Bohemian Rhapsody"], 2],
-      ["Clásicos", "¿Quién fue el vocalista de Queen que brilló en Live Aid 1985?", ["Freddie Mercury", "Elvis Presley", "Kurt Cobain"], 0],
-      ["Clásicos", "¿Qué banda chilena compuso 'El Baile de los Que Sobran'?", ["Los Prisioneros", "Los Jaivas", "La Ley"], 0],
-      ["Clásicos", "¿Qué instrumento suena en la intro de 'El Baile de los Que Sobran'?", ["Ladridos de perro y caja de ritmos", "Una trompeta mariachi", "Un solo de violín"], 0],
-      ["Clásicos", "¿De qué comuna de Santiago eran Los Prisioneros?", ["San Miguel", "Vitacura", "Pirque"], 0],
-      ["Clásicos", "¿Qué banda chilena fusionó rock con instrumentos andinos en 'Alturas de Machu Picchu'?", ["Los Jaivas", "Illapu", "Kudai"], 0],
-      ["Clásicos", "¿Qué banda argentina liderada por Gustavo Cerati cantó 'De Música Ligera'?", ["Soda Stereo", "Enanitos Verdes", "Fito Páez"], 0],
-      ["Clásicos", "¿Cómo se llamaba el paso de baile donde Michael Jackson parecía deslizarse hacia atrás?", ["Moonwalk", "Perreo intenso", "Paso del robot"], 0],
-      ["Clásicos", "¿Qué álbum de Michael Jackson tiene una chaqueta roja icónica y zombis bailando?", ["Thriller", "Bad", "Dangerous"], 0],
-      ["Clásicos", "¿Quién era conocida en los 80 como 'La Reina del Pop'?", ["Madonna", "Britney Spears", "Dua Lipa"], 0],
-      ["Clásicos", "¿Qué banda británica cruzó un paso de cebra en la portada de 'Abbey Road'?", ["The Beatles", "One Direction", "Oasis"], 0],
-      ["Clásicos", "¿Qué grupo cantó 'Bohemian Rhapsody'?", ["Queen", "AC/DC", "Pink Floyd"], 0],
-      ["Clásicos", "¿Qué canción de Los Prisioneros dice 'Únanse al baile'?", ["El Baile de los Que Sobran", "Tren al Sur", "Sexo"], 0],
-      ["Clásicos", "¿En qué medio de transporte viaja la canción 'Tren al Sur' de Los Prisioneros?", ["En tren hacia el sur de Chile", "En metro línea 1", "En avión a Miami"], 0],
-      ["Clásicos", "¿Qué banda de grunge lideró Kurt Cobain en los años 90?", ["Nirvana", "Pearl Jam", "Foo Fighters"], 0],
-      ["Clásicos", "¿Cuál es el himno más famoso de Nirvana lanzado en 1991?", ["Smells Like Teen Spirit", "Yellow", "Wonderwall"], 0],
-      ["Clásicos", "¿Qué banda cantó 'Livin' on a Prayer' en los años 80?", ["Bon Jovi", "U2", "Depeche Mode"], 0],
-      ["Clásicos", "¿Qué artista chileno cantó 'Todos Juntos'?", ["Los Jaivas", "Los Bunkers", "Gepe"], 0],
-      ["Clásicos", "¿Qué folclorista chilena compuso 'Gracias a la Vida'?", ["Violeta Parra", "Gabriela Mistral", "Myriam Hernández"], 0],
-      ["Clásicos", "¿Qué canción de Myriam Hernández es un himno del karaoke romántico?", ["El Hombre que Yo Amo", "Despacito", "Provenza"], 0],
-      ["Clásicos", "¿Qué cantante mexicano es conocido como 'El Sol de México'?", ["Luis Miguel", "Peso Pluma", "Christian Nodal"], 0],
-      ["Clásicos", "¿Qué canción de Luis Miguel menciona 'Cuando calienta el sol aquí en la playa'?", ["Cuando Calienta el Sol", "La Incondicional", "Ahora Te Puedes Marchar"], 0],
-      ["Clásicos", "¿Qué grupo sueco cantó 'Dancing Queen'?", ["ABBA", "Daft Punk", "Avicii"], 0],
-      ["Clásicos", "¿Qué banda australiana toca 'Highway to Hell' y 'Back in Black'?", ["AC/DC", "Red Hot Chili Peppers", "Green Day"], 0],
-      ["Clásicos", "¿Qué banda chilena de Concepción cantó 'Bailando Solo'?", ["Los Bunkers", "Los Tres", "Chancho en Piedra"], 0],
-      ["Clásicos", "¿Qué banda chilena cantó 'La Espada y la Pared' y 'He Barrido el Sol'?", ["Los Tres", "Los Prisioneros", "Glup!"], 0],
-      ["Clásicos", "¿Qué canción de Chayanne es obligatoria en todas las fiestas familiares chilenas?", ["Torero", "Gasolina", "Titi Me Preguntó"], 0],
-      ["Clásicos", "¿Qué cantante puertorriqueño cantó 'Livin' la Vida Loca' en 1999?", ["Ricky Martin", "Bad Bunny", "Rauw Alejandro"], 0],
-      ["Clásicos", "¿Qué banda española cantó 'La Flaca'?", ["Jarabe de Palo", "La Oreja de Van Gogh", "Hombres G"], 0],
-      ["Clásicos", "¿Qué grupo argentino cantó 'Lamento Boliviano'?", ["Enanitos Verdes", "Soda Stereo", "Babasónicos"], 0],
-      ["Clásicos", "¿Qué cantautor chileno compuso 'Te Recuerdo Amanda'?", ["Víctor Jara", "Inti-Illimani", "Quilapayún"], 0],
-      ["Clásicos", "¿Qué grupo chileno cantó 'Estrechez de Corazón'?", ["Los Prisioneros", "La Ley", "Lucybell"], 0],
-      ["Clásicos", "¿Qué banda liderada por Beto Cuevas ganó premios internacionales en los 90 y 2000?", ["La Ley", "Kudai", "Supernova"], 0],
-      ["Clásicos", "¿Qué dúo juvenil chileno cantó 'Maldito Amor' a fines de los 90?", ["Supernova", "Denisse Malebrán", "Saiko"], 0],
-      ["Clásicos", "¿Qué grupo pop chileno cantó 'Sin Despertar' y 'Ya Nada Es Igual'?", ["Kudai", "Tronic", "Gufi"], 0],
-      ["Clásicos", "¿Qué banda punk-rock chilena tenía un personaje animado llamado 'Rigo'?", ["Tronic", "Sinergia", "Chancho en Piedra"], 0],
-      ["Clásicos", "¿Qué banda chilena cantó 'Mi Señora' y 'Te Enojai por Todo'?", ["Sinergia", "Los Mox", "Sexual Democracia"], 0],
-      ["Clásicos", "¿Qué banda de funk rock chilena usaba alcancías de chanchito como símbolo?", ["Chancho en Piedra", "Los Tetas", "Papanegro"], 0],
-      ["Clásicos", "¿Qué banda cantó 'We Will Rock You' con aplausos y pisadas?", ["Queen", "Kiss", "Aerosmith"], 0],
-      ["Clásicos", "¿Qué banda se pintaba la cara en blanco y negro con estrellas y murciélagos?", ["KISS", "Slipknot", "Gorillaz"], 0],
-      ["Clásicos", "¿Qué cantante británico cantó 'Rocket Man' usando lentes extravagantes?", ["Elton John", "David Bowie", "Phil Collins"], 0],
-      ["Clásicos", "¿Qué banda británica cantó 'Wonderwall' en los años 90?", ["Oasis", "Blur", "Radiohead"], 0],
-      ["Clásicos", "¿Qué cantante colombiana empezó con 'Pies Descalzos' y 'Antología'?", ["Shakira", "Karol G", "Greeicy"], 0],
-      ["Clásicos", "¿Qué canción de Shakira dice 'Bruta, ciega, sordomuda'?", ["Ciega, Sordomuda", "Hips Don't Lie", "Waka Waka"], 0],
-      ["Clásicos", "¿Qué éxito de Daddy Yankee en 2004 popularizó el reguetón mundialmente?", ["Gasolina", "Con Calma", "Dura"], 0],
-      ["Clásicos", "¿Qué dúo cantó 'Danza Kuduro'?", ["Don Omar y Lucenzo", "Wisin y Yandel", "Plan B"], 0],
-      ["Clásicos", "¿Qué canción de Los del Río puso a todo el mundo a mover los brazos en los 90?", ["Macarena", "Aserejé", "La Bamba"], 0],
-      ["Clásicos", "¿Qué trío español cantó 'Aserejé' en 2002?", ["Las Ketchup", "Mecano", "Camela"], 0],
-      ["Clásicos", "¿Qué cantante mexicano cantó 'Querida' y 'Amor Eterno'?", ["Juan Gabriel", "Vicente Fernández", "Marco Antonio Solís"], 0],
-      ["Clásicos", "¿Qué artista chileno cantó 'Un Año Más' para Año Nuevo?", ["Tommy Rey / Sonora Palacios", "Américo", "Noche de Brujas"], 0],
-      ["Clásicos", "¿Qué grupo de cumbia chilena canta 'Me Gusta Todo de Ti' y 'Oyé Mujer'?", ["Noche de Brujas", "Chico Trujillo", "Santaferia"], 0],
-      ["Clásicos", "¿Qué banda de cumbia chilena canta 'Loca' y 'La Medallita'?", ["Chico Trujillo", "Villa Cariño", "La Combo Tortuga"], 0],
-      ["Clásicos", "¿Qué cantante chileno de cumbia hizo famoso 'Que Levante la Mano'?", ["Américo", "Leo Rey", "Kanela"], 0],
+      ["Nueva Ola", "¿Qué grupo chileno emocionó a toda América con la balada 'Y Volveré'?", ["Los Ángeles Negros", "Los Bunkers", "Los Jaivas"], 0],
 
-      // --- MÚSICA ACTUAL, URBANO CHILENO Y POP MUNDIAL (66 - 140) ---
-      ["Actual", "¿Qué dúo chileno rompió récords mundiales con 'Gata Only'?", ["FloyyMenor y Cris MJ", "Polimá Westcoast y Pailita", "Young Cister y Kidd Voodoo"], 0],
-      ["Actual", "¿De qué ciudad chilena es originario Cris MJ?", ["La Serena", "Concepción", "Temuco"], 0],
-      ["Actual", "¿Cómo se llama el cantante chileno detrás de 'Una Noche en Medellín'?", ["Cris MJ", "Standly", "Jere Klein"], 0],
-      ["Actual", "¿Qué cantante chileno lanzó 'Pégate' y 'Marisola'?", ["Standly", "Gino Mella", "Lucky Brown"], 0],
-      ["Actual", "¿Qué artista chileno colaboró con Quevedo en 'Pero Tú' o llenó el Movistar Arena con 'Los 4F'?", ["Kidd Voodoo", "Pablo Chill-E", "Marcianeke"], 0],
-      ["Actual", "¿Qué grupo urbano chileno integró Kidd Voodoo junto a Young Cister, Easykid y DrefQuila?", ["Los 4F", "Shishigang", "Los Bunkers"], 0],
-      ["Actual", "¿Qué cantante chileno canta 'La Terapia' y 'Casi Amor de Verano'?", ["Young Cister", "Polimá Westcoast", "Julianno Sosa"], 0],
-      ["Actual", "¿Qué artista chileno es el autor de 'Ultra Solo'?", ["Polimá Westcoast (con Pailita)", "Cris MJ", "AK4:20"], 0],
-      ["Actual", "¿De qué ciudad del sur de Chile es Pailita?", ["Punta Arenas", "Valdivia", "Osorno"], 0],
-      ["Actual", "¿Qué cantante chileno canta 'Chika Mala' y 'Ando'?", ["Jere Klein", "Bayron Fire", "King Savagge"], 0],
-      ["Actual", "¿Qué cantante chilena ganó el Grammy Latino y cantó 'Tu Falta de Querer'?", ["Mon Laferte", "Cami", "Denise Rosenthal"], 0],
-      ["Actual", "¿Qué cantante chilena saltó a la fama mundial con 'Not Steady'?", ["Paloma Mami", "Princesa Alba", "Soulfia"], 0],
-      ["Actual", "¿Qué cantante chilena cantó 'Convéncete' y 'Summer Love'?", ["Princesa Alba", "Francisca Valenzuela", "Javiera Mena"], 0],
-      ["Actual", "¿Qué artista puertorriqueño lanzó el álbum 'Un Verano Sin Ti'?", ["Bad Bunny", "Rauw Alejandro", "Myke Towers"], 0],
-      ["Actual", "¿Qué animal aparece en la portada de 'Un Verano Sin Ti' de Bad Bunny?", ["Un corazón triste con un ojo", "Un conejo verde", "Un tiburón azul"], 0],
-      ["Actual", "¿Cómo se llama la cantante colombiana conocida como 'La Bichota'?", ["Karol G", "Shakira", "Becky G"], 0],
-      ["Actual", "¿Qué canción de Karol G se volvió himno con 'Mientras me curo del cora'?", ["Mientras Me Curo del Cora", "Provenza", "Amargura"], 0],
-      ["Actual", "¿Con qué artista lanzó Karol G el éxito 'TQG'?", ["Shakira", "Rosalía", "Natti Natasha"], 0],
-      ["Actual", "¿Qué color identifica la estética y los lentes de Feid (Ferxxo)?", ["Verde neón", "Rosado pastel", "Naranjo fluorescente"], 0],
-      ["Actual", "¿De qué país es Feid (Ferxxo)?", ["Colombia", "Puerto Rico", "México"], 0],
-      ["Actual", "¿Qué cantante española lanzó el álbum 'Motomami'?", ["Rosalía", "Aitana", "Bad Gyal"], 0],
-      ["Actual", "¿Qué canción de Shakira con Bizarrap batió récords con 'Las mujeres ya no lloran, las mujeres facturan'?", ["BZRP Music Sessions #53", "Monotonía", "Acróstico"], 0],
-      ["Actual", "¿Quién es el productor argentino famoso por sus 'Music Sessions' en un estudio azul?", ["Bizarrap", "Duki", "Trueno"], 0],
-      ["Actual", "¿Qué rapero argentino canta 'Mamichula' y 'Dance Crip'?", ["Trueno", "Wos", "Tiago PZK"], 0],
-      ["Actual", "¿Qué cantante argentina colaboró con Los Ángeles Azules y canta 'La Original'?", ["Emilia Mernes", "Tini", "Nicki Nicole"], 0],
-      ["Actual", "¿Qué cantante estadounidense realizó la gira mundial 'The Eras Tour'?", ["Taylor Swift", "Billie Eilish", "Ariana Grande"], 0],
-      ["Actual", "¿Qué canción de Taylor Swift dice 'It's me, hi, I'm the problem, it's me'?", ["Anti-Hero", "Shake It Off", "Cruel Summer"], 0],
-      ["Actual", "¿Qué cantante estadounidense lanzó el hit 'Espresso' en 2024?", ["Sabrina Carpenter", "Olivia Rodrigo", "Chappell Roan"], 0],
-      ["Actual", "¿Qué canción de Olivia Rodrigo trata sobre sacar licencia de conducir?", ["Drivers License", "Vampire", "Good 4 U"], 0],
-      ["Actual", "¿Qué cantante cantó 'Birds of a Feather' y 'Bad Guy'?", ["Billie Eilish", "Dua Lipa", "Lana Del Rey"], 0],
-      ["Actual", "¿Qué cantante británico-albanesa canta 'Levitating' y 'Houdini'?", ["Dua Lipa", "Bebe Rexha", "Rita Ora"], 0],
-      ["Actual", "¿Qué cantante canadiense lanzó 'Blinding Lights', una de las canciones más escuchadas de la historia?", ["The Weeknd", "Justin Bieber", "Drake"], 0],
-      ["Actual", "¿Qué cantante colombiano canta 'Hawái' y 'Felices los 4'?", ["Maluma", "J Balvin", "Sebastián Yatra"], 0],
-      ["Actual", "¿Qué cantante mexicano popularizó los corridos tumbados con 'Ella Baila Sola'?", ["Peso Pluma", "Carin León", "Natanael Cano"], 0],
-      ["Actual", "¿Qué grupo surcoreano canta 'Dynamite' y 'Butter'?", ["BTS", "Stray Kids", "EXO"], 0],
-      ["Actual", "¿Qué grupo femenino de K-Pop canta 'Pink Venom' y 'How You Like That'?", ["BLACKPINK", "TWICE", "NewJeans"], 0],
-      ["Actual", "¿Qué cantante puertorriqueño canta 'Todo de Ti'?", ["Rauw Alejandro", "Ozuna", "Anuel AA"], 0],
-      ["Actual", "¿Qué cantante español cantó 'Quédate' junto a Bizarrap?", ["Quevedo", "C. Tangana", "Rels B"], 0],
-      ["Actual", "¿Qué canción de Myke Towers se volvió viral con 'Lala'?", ["Lala", "La Falda", "Diosa"], 0],
-      ["Actual", "¿Qué artista chileno cantó 'El Mambo' y 'Marisola'?", ["Cris MJ", "Gino Mella", "Lucky Brown"], 0],
-      ["Actual", "¿Qué cantante chilena cantó 'Agua Segura' y 'Tiene Sabor'?", ["Denise Rosenthal", "Camila Gallardo", "Nicole"], 0],
-      ["Actual", "¿Qué banda pop-rock estadounidense canta 'Counting Stars'?", ["OneRepublic", "Imagine Dragons", "Maroon 5"], 0],
-      ["Actual", "¿Qué banda canta 'Believer' y 'Radioactive'?", ["Imagine Dragons", "Coldplay", "Twenty One Pilots"], 0],
-      ["Actual", "¿Qué banda británica entrega pulseras luminosas en sus conciertos y canta 'Viva La Vida'?", ["Coldplay", "Muse", "Keane"], 0],
-      ["Actual", "¿Qué cantante británico pelirrojo canta 'Shape of You' y 'Perfect'?", ["Ed Sheeran", "Harry Styles", "Lewis Capaldi"], 0],
-      ["Actual", "¿Qué exintegrante de One Direction cantó 'As It Was'?", ["Harry Styles", "Zayn Malik", "Niall Horan"], 0],
-      ["Actual", "¿Qué DJ francés usa un casco de robot y creó 'Get Lucky' junto a Daft Punk?", ["Daft Punk (Thomas y Guy-Manuel)", "David Guetta", "Calvin Harris"], 0],
-      ["Actual", "¿Qué cantante colombiana canta 'Tacones Rojos' junto a Sebastián Yatra?", ["Sebastián Yatra (en solitario)", "Camilo", "Carlos Vives"], 0],
-      ["Actual", "¿Cómo llama Camilo a sus seguidores?", ["La Tribu", "Los Beliebers", "Las Bichotas"], 0],
-      ["Actual", "¿Qué cantante estadounidense canta 'Flowers'?", ["Miley Cyrus", "Selena Gomez", "Demi Lovato"], 0],
-      ["Actual", "¿Qué artista canadiense se hizo famoso de niño con 'Baby'?", ["Justin Bieber", "Shawn Mendes", "The Weeknd"], 0],
-      ["Actual", "¿Qué canción de Luis Fonsi y Daddy Yankee superó los 8 mil millones de vistas en YouTube?", ["Despacito", "Échame la Culpa", "Calma"], 0],
-      ["Actual", "¿Qué artista chileno canta 'Me Arrepentí' junto a Ak4:20 y Pailita?", ["Cris MJ", "Marcianeke", "Julianno Sosa"], 0],
-      ["Actual", "¿Qué cantante chileno canta 'Dímelo Ma'?", ["Marcianeke", "Standly", "Jere Klein"], 0],
-      ["Actual", "¿Qué artista urbano chileno canta 'Tu Nombre' y 'Mándame tu Ubi'?", ["Lucky Brown", "Gino Mella", "Bayron Fire"], 0],
-      ["Actual", "¿Qué cantante chileno canta 'Viviendo el Proceso' y 'El Amor de Tu Vida'?", ["Gino Mella", "Kidd Voodoo", "Young Cister"], 0],
-      ["Actual", "¿Qué grupo de cumbia chilena canta 'Algún Día Volverás'?", ["Santaferia", "La Combo Tortuga", "Zúmbale Primo"], 0],
-      ["Actual", "¿Qué grupo de cumbia ranchera chileno canta 'Cinco Minutos y Nada Más'?", ["Zúmbale Primo", "Los Vásquez", "Los Charros de Lumaco"], 0],
-      ["Actual", "¿Qué dúo chileno de Coyhaique creó el 'Pop Cebolla' con 'Miénteme Una Vez'?", ["Los Vásquez", "Los Bunkers", "Los Tres"], 0],
-      ["Actual", "¿Qué canción de Mon Laferte dice 'Ven y cuéntame la verdad, ten piedad'?", ["Tu Falta de Querer", "Amárrame", "Mi Buen Amor"], 0],
-      ["Actual", "¿Qué cantante argentino canta 'Givenchy' y 'She Don't Give a FO'?", ["Duki", "Paulo Londra", "Lit Killah"], 0],
-      ["Actual", "¿Qué cantante argentino canta 'Adán y Eva' y 'Plan A'?", ["Paulo Londra", "Tiago PZK", "Rusherking"], 0],
-      ["Actual", "¿Qué cantante española canta 'Despechá'?", ["Rosalía", "Lola Índigo", "Ana Mena"], 0],
-      ["Actual", "¿Qué cantante puertorriqueño canta 'Dakiti' con Jhayco?", ["Bad Bunny", "Mora", "Eladio Carrión"], 0],
-      ["Actual", "¿Qué cantante colombiano canta 'Mi Gente'?", ["J Balvin", "Maluma", "Manuel Turizo"], 0],
-      ["Actual", "¿Qué cantante colombiano canta 'La Bachata'?", ["Manuel Turizo", "Camilo", "Feid"], 0],
-      ["Actual", "¿Qué artista estadounidense canta 'Uptown Funk' con Mark Ronson?", ["Bruno Mars", "Pharrell Williams", "Justin Timberlake"], 0],
-      ["Actual", "¿Qué cantante estadounidense canta 'Happy'?", ["Pharrell Williams", "John Legend", "Usher"], 0],
-      ["Actual", "¿Qué banda estadounidense canta 'Sugar' y 'Moves Like Jagger'?", ["Maroon 5", "OneRepublic", "Train"], 0],
-      ["Actual", "¿Qué canción de Katy Perry dice 'Cause baby you're a firework'?", ["Firework", "Roar", "Dark Horse"], 0],
-      ["Actual", "¿Qué cantante estadounidense usó un vestido de carne y cantó 'Bad Romance'?", ["Lady Gaga", "Katy Perry", "Rihanna"], 0],
-      ["Actual", "¿Qué cantante de Barbados canta 'Umbrella' y 'Diamonds'?", ["Rihanna", "Beyoncé", "Alicia Keys"], 0],
-      ["Actual", "¿Qué cantante canta 'Single Ladies' y 'Crazy in Love'?", ["Beyoncé", "Jennifer Lopez", "Ciara"], 0],
-      ["Actual", "¿Qué canción de Pitbull es un clásico de fiesta con 'Dale'?", ["Give Me Everything", "Despacito", "Bailando"], 0],
-      ["Actual", "¿Qué cantante español canta 'Bailando' junto a Descemer Bueno y Gente de Zona?", ["Enrique Iglesias", "Alejandro Sanz", "David Bisbal"], 0],
+      // --- K-POP IMPRESCINDIBLE ---
+      ["K-Pop", "¿Qué grupo masculino surcoreano batió récords mundiales con 'Dynamite' y 'Butter'?", ["BTS", "EXO", "GOT7"], 0],
+      ["K-Pop", "¿Cómo se llama el fandom oficial de BTS?", ["ARMY", "BLINK", "STAY"], 0],
+      ["K-Pop", "¿Qué grupo femenino de K-Pop está formado por Jisoo, Jennie, Rosé y Lisa?", ["BLACKPINK", "TWICE", "aespa"], 0],
+      ["K-Pop", "¿Cuál de estas canciones es un mega-hit de BLACKPINK?", ["Kill This Love / DDU-DU DDU-DU", "Anti-Hero", "Despechá"], 0],
+      ["K-Pop", "¿Qué integrante de BLACKPINK lanzó el hit solista 'APT.' junto a Bruno Mars?", ["Rosé", "Jennie", "Lisa"], 0],
+      ["K-Pop", "¿Qué grupo masculino de K-Pop canta 'God's Menu' y 'LALALALA'?", ["Stray Kids", "TXT", "ENHYPEN"], 0],
+      ["K-Pop", "¿Qué grupo femenino de K-Pop canta 'Super Shy' y 'OMG'?", ["NewJeans", "IVE", "LE SSERAFIM"], 0],
+      ["K-Pop", "¿Qué grupo femenino de 9 integrantes canta 'What is Love?' y 'Fancy'?", ["TWICE", "Red Velvet", "ITZY"], 0],
+      ["K-Pop", "¿Qué artista surcoreano paralizó el mundo en 2012 con el baile del caballo en 'Gangnam Style'?", ["PSY", "Jungkook", "G-Dragon"], 0],
+      ["K-Pop", "¿De qué país es originario el fenómeno musical K-Pop?", ["Corea del Sur", "Japón", "China"], 0],
 
-      // --- CULTURA MUSICAL, INSTRUMENTOS Y CURIOSIDADES PARA PENSAR EN FAMILIA (141 - 200) ---
-      ["Cultura Musical", "¿Cuántas cuerdas tiene una guitarra eléctrica estándar como la de Tom York?", ["6 cuerdas", "4 cuerdas", "12 cuerdas"], 0],
-      ["Cultura Musical", "¿Cuántas cuerdas tiene normalmente un bajo eléctrico?", ["4 cuerdas", "8 cuerdas", "2 cuerdas"], 0],
-      ["Cultura Musical", "¿Qué significa que una canción sea 'A Capella'?", ["Cantada solo con voces, sin instrumentos", "Cantada con sombrero", "Tocada a máxima velocidad"], 0],
-      ["Cultura Musical", "¿Qué significa 'BPM' en la música de un DJ?", ["Beats Per Minute (pulsos por minuto)", "Bajos Para Moverse", "Banda Pop Mundial"], 0],
-      ["Cultura Musical", "¿Qué hace un DJ cuando hace 'Scratch'?", ["Mueve un disco de vinilo adelante y atrás", "Cambia las luces del salón", "Canta ópera"], 0],
-      ["Cultura Musical", "¿Cómo se llama el grupo de músicos que toca instrumentos de viento y percusión en un carnaval?", ["Comparsa o murga", "Orquesta de cámara", "Cuarteto de cuerdas"], 0],
-      ["Cultura Musical", "¿Qué instrumento chileno tradicional se toca en las cuecas golpeando su caja de madera?", ["Tormento", "Charango", "Zampoña"], 0],
-      ["Cultura Musical", "¿Qué baile nacional se celebra cada septiembre en Chile?", ["La Cueca", "La Samba", "El Tango"], 0],
-      ["Cultura Musical", "¿Qué formato musical redondo negro volvió a ponerse de moda entre coleccionistas?", ["El disco de vinilo", "El disquete", "El casete VHS"], 0],
-      ["Cultura Musical", "¿Con qué objeto se rebobinaban los casetes cuando se enredaba la cinta en los años 90?", ["Con un lápiz Bic", "Con un tenedor", "Con un control remoto"], 0],
-      ["Cultura Musical", "¿Cómo se llamaba el reproductor portátil de casetes inventado por Sony en 1979?", ["Walkman", "iPod", "Spotify"], 0],
-      ["Cultura Musical", "¿Qué festival musical chileno es el más famoso de Latinoamérica y entrega Gaviotas?", ["Festival de Viña del Mar", "Lollapalooza", "Festival de Olmué"], 0],
-      ["Cultura Musical", "¿Qué premios entrega el público en el Festival de Viña del Mar?", ["Gaviota de Plata y de Oro", "Antorcha de Fuego", "Cóndor de Bronce"], 0],
-      ["Cultura Musical", "¿Cómo se llama el monstruo imaginario del público en la Quinta Vergara?", ["El Monstruo", "El Dragón", "El Gigante"], 0],
-      ["Cultura Musical", "¿Qué serie infantil chilena creó hits musicales como 'Yo Nunca Vi Televisión' y 'Mi Equilibrio Espiritual'?", ["31 Minutos", "Cachureos", "Mazapán"], 0],
-      ["Cultura Musical", "¿Quién canta 'Me Cortaron Mal el Pelo' en 31 Minutos?", ["Chico Terry", "Tulio Triviño", "Juan Carlos Bodoque"], 0],
-      ["Cultura Musical", "¿Qué banda de 31 Minutos canta 'Diente Blanco, No Te Vayas'?", ["John Quijada", "Policarpo Avendaño", "Calcetín con Rombos Man"], 0],
-      ["Cultura Musical", "¿De qué serie animada chilena es mascota Tom York?", ["Los Pulentos", "Diego y Glot", "Villa Dulce"], 0],
-      ["Cultura Musical", "¿Qué canción de Los Pulentos dice 'Cachipun, piedra, papel o tijera'?", ["Cachipún", "Piantes", "Somos Tontos, No Pesados"], 0],
-      ["Cultura Musical", "¿Qué banda chilena compuso la canción original 'Somos Tontos, No Pesados'?", ["Los Tres", "Los Pulentos", "Chancho en Piedra"], 0],
-      ["Cultura Musical", "¿Cuántas teclas blancas y negras tiene un piano estándar completo?", ["88 teclas", "50 teclas", "120 teclas"], 0],
-      ["Cultura Musical", "¿Qué instrumento de percusión se toca con baquetas y tiene platillos y bombo?", ["Batería", "Marimba", "Triángulo"], 0],
-      ["Cultura Musical", "¿Qué significa 'Feat.' (ft.) en el título de una canción?", ["Featuring (colaboración con otro artista)", "Finalizado", "Festival"], 0],
-      ["Cultura Musical", "¿Qué es un 'Remix'?", ["Una nueva versión remezclada de una canción", "El primer borrador de una letra", "Un concierto acústico"], 0],
-      ["Cultura Musical", "¿Qué es un concierto 'Unplugged'?", ["Un show acústico sin instrumentos enchufados", "Un concierto sin público", "Un show con luces apagadas"], 0],
-      ["Cultura Musical", "¿Qué nota musical viene después de Do, Re, Mi, Fa, Sol, La?", ["Si", "Do sostenido", "Re"], 0],
-      ["Cultura Musical", "¿Cuántas notas musicales básicas existen en la escala natural?", ["7 notas", "5 notas", "10 notas"], 0],
-      ["Cultura Musical", "¿Qué dispositivo usa un cantante para escucharse a sí mismo en el escenario?", ["Monitores o in-ears", "Binoculares", "Metrónomo de bolsillo"], 0],
-      ["Cultura Musical", "¿Qué aparato marca el pulso o tiempo exacto al estudiar música?", ["Metrónomo", "Termómetro", "Barómetro"], 0],
-      ["Cultura Musical", "¿Qué género musical nació en Jamaica con Bob Marley como máximo exponente?", ["Reggae", "Salsa", "Cumbia"], 0],
-      ["Cultura Musical", "¿Qué género musical nació en Puerto Rico y Panamá mezclando reggae en español y hip hop?", ["Reguetón", "Bachata", "Merengue"], 0],
-      ["Cultura Musical", "¿De qué país es originaria la Bachata (Romeo Santos, Juan Luis Guerra)?", ["República Dominicana", "Colombia", "Argentina"], 0],
-      ["Cultura Musical", "¿De qué país es originaria la Cumbia?", ["Colombia", "Brasil", "Perú"], 0],
-      ["Cultura Musical", "¿De qué país es originario el Tango?", ["Argentina y Uruguay", "Chile", "España"], 0],
-      ["Cultura Musical", "¿Qué instrumento andino tiene un caparazón pequeño y 10 cuerdas?", ["Charango", "Quena", "Bombo legüero"], 0],
-      ["Cultura Musical", "¿Cómo se llama el cantante principal de una banda de rock o pop?", ["Vocalista o frontman", "Baterista", "Sonidista"], 0],
-      ["Cultura Musical", "¿Qué premio musical estadounidense tiene forma de gramófono dorado?", ["Premio Grammy", "Premio Oscar", "Premio Emmy"], 0],
-      ["Cultura Musical", "¿Qué significa que un álbum sea 'Disco de Platino'?", ["Que alcanzó un altísimo récord de ventas/reproducciones", "Que está hecho de metal pesado", "Que dura más de 5 horas"], 0],
-      ["Cultura Musical", "¿Cómo se llama la lista de canciones que un artista tocará en un concierto?", ["Setlist", "Checklist", "Playlist de compras"], 0],
-      ["Cultura Musical", "¿Qué pide el público cuando grita '¡Otra, otra!' al final de un recital?", ["Un Encore (bis)", "Un intermedio", "La cuenta"], 0],
-      ["Cultura Musical", "¿Qué instrumento toca Kenny G?", ["Saxofón", "Trombón", "Flauta dulce"], 0],
-      ["Cultura Musical", "¿Qué músico clásico compuso la 'Novena Sinfonía' estando completamente sordo?", ["Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Johann Sebastian Bach"], 0],
-      ["Cultura Musical", "¿Qué famosa melodía de Beethoven empieza con 'Ta-ta-ta-taaaaan'?", ["Quinta Sinfonía", "Para Elisa", "Claro de Luna"], 0],
-      ["Cultura Musical", "¿Cuál es la canción más cantada en todo el mundo en fiestas familiares?", ["Cumpleaños Feliz", "La Macarena", "Despacito"], 0],
-      ["Cultura Musical", "¿Qué banda virtual animada creada por Damon Albarn canta 'Feel Good Inc.'?", ["Gorillaz", "Alvin y las Ardillas", "Los Pulentos"], 0],
-      ["Cultura Musical", "¿Qué dúo francés de música electrónica usaba cascos futuristas sin mostrar sus rostros?", ["Daft Punk", "The Chainsmokers", "Disclosure"], 0],
-      ["Cultura Musical", "¿Qué DJ y productor noruego lanzó 'Faded' usando capucha y mascarilla?", ["Alan Walker", "Marshmello", "Martin Garrix"], 0],
-      ["Cultura Musical", "¿Qué DJ usa una máscara blanca gigante con forma de malvavisco sonriente?", ["Marshmello", "Deadmau5", "Skrillex"], 0],
-      ["Cultura Musical", "¿Qué canción de Queen suena en casi todas las premiaciones deportivas?", ["We Are the Champions", "Somebody to Love", "Radio Ga Ga"], 0],
-      ["Cultura Musical", "¿Qué banda inglesa cantó 'Yellow' y 'Fix You'?", ["Coldplay", "Keane", "Travis"], 0],
-      ["Cultura Musical", "¿Qué banda de rock estadounidense canta 'In the End' y 'Numb'?", ["Linkin Park", "Green Day", "Blink-182"], 0],
-      ["Cultura Musical", "¿Qué banda punk-rock estadounidense cantó 'American Idiot' y 'Boulevard of Broken Dreams'?", ["Green Day", "The Offspring", "Sum 41"], 0],
-      ["Cultura Musical", "¿Qué banda californiana canta 'Californication' y 'Can't Stop'?", ["Red Hot Chili Peppers", "Foo Fighters", "Incubus"], 0],
-      ["Cultura Musical", "¿Qué cantante español canta 'Corazón Partío'?", ["Alejandro Sanz", "Pablo Alborán", "Melendi"], 0],
-      ["Cultura Musical", "¿Qué dúo español canta 'La Bicicleta' junto a Shakira?", ["Carlos Vives (colombiano)", "Estopa", "Andy y Lucas"], 0],
-      ["Cultura Musical", "¿Qué cantante puertorriqueño canta 'Vivir Mi Vida'?", ["Marc Anthony", "Gilberto Santa Rosa", "Chayanne"], 0],
-      ["Cultura Musical", "¿Qué artista chileno cantó 'Estrechez de Corazón' y 'Tren al Sur'?", ["Jorge González (Los Prisioneros)", "Álvaro Henríquez", "Beto Cuevas"], 0],
-      ["Cultura Musical", "¿Qué grupo chileno cantó 'Loca' en el Festival de Viña haciendo bailar a toda la Quinta?", ["Chico Trujillo", "Los Jaivas", "Illapu"], 0],
-      ["Cultura Musical", "¿Qué canción de Los Jaivas menciona 'Mira niñita, te voy a llevar a ver...'?", ["Mira Niñita", "Todos Juntos", "Sube a Nacer Conmigo Hermano"], 0],
-      ["Cultura Musical", "¿Cuál es la regla de oro para la Fiesta de Graduación del 8° Básico A este 18 de diciembre?", ["Pasarlo increíble, bailar y disfrutar en familia", "Quedarse sentado mirando el techo", "Llegar al día siguiente"], 0]
+      // --- ESCENA ARGENTINA (TRUENO, DUKI, NICKI NICOLE, WOS) Y URBANO ACTUAL ---
+      ["Escena Argentina", "¿Qué rapero argentino del barrio de La Boca canta 'Mamichula', 'Dance Crip' y 'Real Gangsta Love'?", ["Trueno", "Wos", "Tiago PZK"], 0],
+      ["Escena Argentina", "¿En qué competencia de freestyle se coronó campeón Trueno antes de llenar estadios?", ["Red Bull Batalla y FMS Argentina", "Festival de Viña", "La Voz Kids"], 0],
+      ["Escena Argentina", "¿Qué referente del trap argentino canta 'Givenchy' y 'She Don't Give a FO'?", ["Duki", "Khea", "Lit Killah"], 0],
+      ["Escena Argentina", "¿Qué cantante argentina de Rosario canta 'Wapo Traketero' y colaboró con Los Ángeles Azules?", ["Nicki Nicole", "Tini", "Cazzu"], 0],
+      ["Escena Argentina", "¿Qué rapero argentino canta 'Arrancármelo' y 'Canguro'?", ["Wos", "Trueno", "Duki"], 0],
+      ["Escena Argentina", "¿Qué cantante argentina canta 'La Original' y 'No Se Ve'?", ["Emilia Mernes", "Maria Becerra", "Lali"], 0],
+      ["Escena Argentina", "¿Cómo es conocida la cantante argentina Maria Becerra?", ["La Nena de Argentina", "La Bichota", "La Motomami"], 0],
+      ["Escena Argentina", "¿Quién es el productor argentino famoso por sus 'Music Sessions' en un estudio con luz azul?", ["Bizarrap", "Taiu", "Big One"], 0],
+      ["Escena Argentina", "¿Qué cantante argentino canta 'Adán y Eva' y 'Plan A'?", ["Paulo Londra", "Rusherking", "Tiago PZK"], 0],
+      ["Urbano Actual", "¿Qué dúo chileno rompió récords globales con 'Gata Only'?", ["FloyyMenor y Cris MJ", "Polimá Westcoast y Pailita", "Young Cister y Kidd Voodoo"], 0],
+      ["Urbano Actual", "¿De qué ciudad chilena es originario Cris MJ ('Una Noche en Medellín')?", ["La Serena", "Concepción", "Iquique"], 0],
+      ["Urbano Actual", "¿Qué cantante chileno canta 'Pégate' y 'Marisola'?", ["Standly", "Jere Klein", "Gino Mella"], 0],
+      ["Urbano Actual", "¿Qué artista chileno forma parte de 'Los 4F' y canta 'Ese Corte' y 'Enrolar'?", ["Kidd Voodoo", "Marcianeke", "Pablo Chill-E"], 0],
+      ["Urbano Actual", "¿Qué cantante chileno canta 'La Terapia' y 'Casi Amor de Verano'?", ["Young Cister", "Easykid", "DrefQuila"], 0],
+      ["Urbano Actual", "¿Qué artista chileno lanzó 'Ultra Solo' junto a Pailita?", ["Polimá Westcoast", "Cris MJ", "AK4:20"], 0],
+      ["Urbano Actual", "¿De qué ciudad austral de Chile es originario Pailita?", ["Punta Arenas", "Valdivia", "Castro"], 0],
+      ["Urbano Actual", "¿Qué cantante chileno canta 'Chika Mala' y 'Ando'?", ["Jere Klein", "Lucky Brown", "Bayron Fire"], 0],
+      ["Urbano Actual", "¿Qué artista puertorriqueño lanzó 'Un Verano Sin Ti' y 'Tití Me Preguntó'?", ["Bad Bunny", "Rauw Alejandro", "Myke Towers"], 0],
+      ["Urbano Actual", "¿Cómo es conocida la cantante colombiana Karol G?", ["La Bichota", "La Rosalía", "La Reina del Pop"], 0],
+      ["Urbano Actual", "¿Qué color caracteriza siempre las gafas y estética de Feid (Ferxxo)?", ["Verde neón", "Azul marino", "Amarillo pato"], 0],
+      ["Urbano Actual", "¿Qué canción de Shakira con Bizarrap dice 'Las mujeres ya no lloran, las mujeres facturan'?", ["BZRP Music Sessions #53", "TQG", "Monotonía"], 0],
+      ["Urbano Actual", "¿Qué cantante estadounidense realizó la gira mundial 'The Eras Tour'?", ["Taylor Swift", "Sabrina Carpenter", "Billie Eilish"], 0],
+      ["Urbano Actual", "¿Qué cantante lanzó el hit 'Espresso' en 2024?", ["Sabrina Carpenter", "Olivia Rodrigo", "Dua Lipa"], 0],
+      ["Urbano Actual", "¿Qué cantante canta 'Birds of a Feather' y 'Bad Guy'?", ["Billie Eilish", "Ariana Grande", "Katy Perry"], 0],
+      ["Urbano Actual", "¿Qué cantante canadiense lanzó 'Blinding Lights'?", ["The Weeknd", "Justin Bieber", "Shawn Mendes"], 0],
+      ["Urbano Actual", "¿Qué cantante español cantó 'Quédate' junto a Bizarrap?", ["Quevedo", "C. Tangana", "Rels B"], 0],
+      ["Urbano Actual", "¿Qué cantante mexicano popularizó los corridos tumbados con 'Ella Baila Sola'?", ["Peso Pluma", "Christian Nodal", "Carin León"], 0],
+
+      // --- CURIOSIDADES MUSICALES Y CULTURA GENERAL PARA PENSAR EN FAMILIA ---
+      ["En Familia", "¿Cuántas cuerdas tiene una guitarra eléctrica estándar como la de Tom York?", ["6 cuerdas", "4 cuerdas", "12 cuerdas"], 0],
+      ["En Familia", "¿Cuántas cuerdas tiene normalmente un bajo eléctrico?", ["4 cuerdas", "8 cuerdas", "2 cuerdas"], 0],
+      ["En Familia", "¿Qué significa que una canción sea cantada 'A Capella'?", ["Solo con voces, sin acompañamiento de instrumentos", "Cantada con sombrero", "Tocada muy rápido"], 0],
+      ["En Familia", "¿Qué significa 'BPM' en la cabina de un DJ?", ["Beats Per Minute (pulsos por minuto)", "Bajos Para Moverse", "Banda Pop Mundial"], 0],
+      ["En Familia", "¿Con qué objeto rebobinaban los papás los casetes cuando se enredaba la cinta en los 90?", ["Con un lápiz Bic", "Con un tenedor", "Con una llave de auto"], 0],
+      ["En Familia", "¿Cómo se llamaba el reproductor portátil de casetes inventado en 1979?", ["Walkman", "iPod", "Discman"], 0],
+      ["En Familia", "¿Qué premios entrega el público en el Festival de Viña del Mar?", ["Gaviota de Plata y de Oro", "Antorcha Olímpica", "Copihue de Bronce"], 0],
+      ["En Familia", "¿De qué serie animada chilena es mascota Tom York?", ["Los Pulentos", "31 Minutos", "Diego y Glot"], 0],
+      ["En Familia", "¿Qué canción de Los Pulentos dice 'Cachipún, piedra, papel o tijera'?", ["Cachipún", "Piantes", "La Poke"], 0],
+      ["En Familia", "¿Qué canción de Chayanne es obligatoria en cada matrimonio y fiesta familiar chilena?", ["Torero", "Despacito", "Gata Only"], 0],
+      ["En Familia", "¿Qué canción de Luis Miguel menciona 'Cuando calienta el sol aquí en la playa'?", ["Cuando Calienta el Sol", "La Incondicional", "Ahora Te Puedes Marchar"], 0],
+      ["En Familia", "¿Qué grupo sueco cantó 'Dancing Queen' y 'Mamma Mia'?", ["ABBA", "Daft Punk", "Coldplay"], 0],
+      ["En Familia", "¿Qué banda británica entrega pulseras luminosas en sus conciertos y canta 'Viva La Vida'?", ["Coldplay", "Oasis", "Imagine Dragons"], 0],
+      ["En Familia", "¿Qué cantante colombiano canta 'Hawái' y 'Felices los 4'?", ["Maluma", "J Balvin", "Camilo"], 0],
+      ["En Familia", "¿Qué cantante colombiana canta 'La Bachata'?", ["Manuel Turizo (colombiano)", "Carlos Vives", "Sebastián Yatra"], 0],
+      ["En Familia", "¿Qué dúo cantó 'Danza Kuduro'?", ["Don Omar y Lucenzo", "Daddy Yankee y Luis Fonsi", "Wisin y Yandel"], 0],
+      ["En Familia", "¿Qué canción de Daddy Yankee en 2004 llevó el reguetón a todo el planeta?", ["Gasolina", "Con Calma", "Dura"], 0],
+      ["En Familia", "¿Qué canción de Los del Río puso a bailar a todo el mundo moviendo los brazos en los 90?", ["Macarena", "Aserejé", "La Bamba"], 0],
+      ["En Familia", "¿Qué artista estadounidense canta 'Uptown Funk' con Mark Ronson?", ["Bruno Mars", "Pharrell Williams", "Justin Timberlake"], 0],
+      ["En Familia", "¿Cuántas notas musicales básicas existen en la escala natural (Do, Re, Mi, Fa, Sol, La, Si)?", ["7 notas", "5 notas", "10 notas"], 0],
+      ["En Familia", "¿Qué aparato marca el pulso exacto al practicar un instrumento?", ["Metrónomo", "Termómetro", "Cronómetro"], 0],
+      ["En Familia", "¿Qué género musical nació en Jamaica con Bob Marley como rey indiscutido?", ["Reggae", "Salsa", "Merengue"], 0],
+      ["En Familia", "¿De qué país es originaria la Bachata (Romeo Santos, Juan Luis Guerra)?", ["República Dominicana", "Colombia", "Argentina"], 0],
+      ["En Familia", "¿De qué país es originaria la Cumbia?", ["Colombia", "Brasil", "Perú"], 0],
+      ["En Familia", "¿Qué instrumento andino tiene un caparazón pequeño y 10 cuerdas?", ["Charango", "Quena", "Zampoña"], 0],
+      ["En Familia", "¿Qué banda virtual animada canta 'Feel Good Inc.' y 'Clint Eastwood'?", ["Gorillaz", "Daft Punk", "Marshmello"], 0],
+      ["En Familia", "¿Qué DJ usa una máscara blanca gigante con forma de malvavisco sonriente?", ["Marshmello", "Alan Walker", "Avicii"], 0],
+      ["En Familia", "¿Qué banda de rock estadounidense canta 'In the End' y 'Numb'?", ["Linkin Park", "Green Day", "Red Hot Chili Peppers"], 0],
+      ["En Familia", "¿Qué banda californiana canta 'Californication' y 'Can't Stop'?", ["Red Hot Chili Peppers", "Foo Fighters", "Blink-182"], 0],
+      ["En Familia", "¿Qué cantante puertorriqueño canta 'Vivir Mi Vida'?", ["Marc Anthony", "Ricky Martin", "Chayanne"], 0],
+      ["En Familia", "¿Qué cantante colombiana empezó con 'Pies Descalzos' y 'Antología'?", ["Shakira", "Karol G", "Greeicy"], 0],
+      ["En Familia", "¿Qué cantante chilena cantó 'Not Steady' en el Festival de Viña?", ["Paloma Mami", "Princesa Alba", "Denise Rosenthal"], 0],
+      ["En Familia", "¿Qué grupo de cumbia ranchera chileno canta 'Cinco Minutos y Nada Más'?", ["Zúmbale Primo", "Los Vásquez", "Los Charros de Lumaco"], 0],
+      ["En Familia", "¿Qué cantante español canta 'Bailando' junto a Gente de Zona?", ["Enrique Iglesias", "Alejandro Sanz", "David Bisbal"], 0],
+      ["En Familia", "¿Cuál es la misión principal del 8° Básico A este viernes 18 de diciembre en Pirque?", ["Bailar, reír y celebrar juntos nuestra graduación", "Quedarse mirando el celular en un rincón", "Llegar al día siguiente"], 0]
     ];
 
     /* =====================================================================
@@ -1861,7 +1838,7 @@
       if (answeredCount < 10) return { level: 1, seconds: 15, label: 'Nivel 1 • Calentamiento (15s)' };
       if (answeredCount < 20) return { level: 2, seconds: 12, label: 'Nivel 2 • Subiendo el Ritmo (12s)' };
       if (answeredCount < 35) return { level: 3, seconds: 9,  label: 'Nivel 3 • Modo Fiesta (9s)' };
-      if (answeredCount < 55) return { level: 4, seconds: 7,  label: 'Nivel 4 • Experto Musical (7s)' };
+      if (answeredCount < 55) return { level: 4, seconds: 7,  label: 'Nivel 4 • Experto Familiar (7s)' };
       return { level: 5, seconds: 5, label: 'Nivel 5 • Relámpago Anti-IA (5s)' };
     }
 
@@ -1909,7 +1886,6 @@
       const qIdx = pickRandomQuestionIndex();
       const [era, questionText, options, correctIdx] = TRIVIA_BANK[qIdx];
 
-      // Mezcla orden visual de alternativas manteniendo el índice correcto
       const shuffled = options.map((txt, i) => ({ txt, isCorrect: i === correctIdx }));
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1919,9 +1895,13 @@
       const canClaimPrize = triviaState.answeredCount >= 20;
 
       container.innerHTML = `
+        <div class="family-invite-strip">
+          👨‍👩‍👧‍👦 <strong>Trivia para TODA LA FAMILIA:</strong> atraviesa generaciones. ¡Pídele ayuda a tus papás y abuelos!
+        </div>
+
         <div class="trivia-hud">
           <span class="trivia-badge">${lvl.label}</span>
-          <span>Respondidas: <strong>${triviaState.answeredCount}/200</strong></span>
+          <span>Jugadas: <strong>${triviaState.answeredCount}/${TRIVIA_BANK.length}</strong></span>
           <span>Pts: <strong>${triviaState.score}</strong></span>
         </div>
 
@@ -1945,7 +1925,7 @@
         ${canClaimPrize ? `
           <div class="trivia-claim-card">
             <div style="font-size: 11.5px; color: #1a2238; font-weight: 500;">
-              🏆 ¡Superaste las 20 preguntas! Récord histórico: <strong>${Math.max(triviaState.score, triviaState.bestScore)} pts</strong>. Puedes seguir jugando o enviar tu puntaje para el premio:
+              🏆 ¡Superaste las 20 preguntas! Récord histórico: <strong>${Math.max(triviaState.score, triviaState.bestScore)} pts</strong>. Sigue sumando puntos o envía tu récord para el premio:
             </div>
             <input type="text" id="trivia-player-name" class="clean-input" placeholder="Tu nombre y apellido" />
             <button type="button" class="gold-claim-btn" id="btn-claim-trivia">Enviar mi puntaje por WhatsApp</button>
@@ -1957,7 +1937,6 @@
         `}
       `;
 
-      // Enlazar botones de respuesta
       container.querySelectorAll('.trivia-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (triviaState.locked) return;
@@ -1965,7 +1944,6 @@
         });
       });
 
-      // Enlazar botón de envío de récord si ya superó las 20 preguntas
       const claimBtn = document.getElementById('btn-claim-trivia');
       if (claimBtn) {
         claimBtn.addEventListener('click', () => {
@@ -1976,13 +1954,12 @@
           }
           const finalRecord = Math.max(triviaState.score, triviaState.bestScore);
           const msg = encodeURIComponent(
-            `🏆 ¡Récord Trivia Graduación 8°A!\nParticipante: ${playerName}\nPuntaje: ${finalRecord} pts\nPreguntas jugadas: ${triviaState.answeredCount}/200\nNivel alcanzado: ${lvl.level}`
+            `🏆 ¡Récord Trivia Familiar Graduación 8°A!\nParticipante: ${playerName}\nPuntaje: ${finalRecord} pts\nPreguntas jugadas: ${triviaState.answeredCount}/${TRIVIA_BANK.length}\nNivel alcanzado: ${lvl.level}`
           );
           window.open(`https://wa.me/${CONFIG.WHATSAPP_DJ}?text=${msg}`, '_blank');
         });
       }
 
-      // Iniciar temporizador anti-IA
       const fillEl = document.getElementById('trivia-timer-fill');
       const stepMs = 100;
       triviaState.timerId = setInterval(() => {
@@ -2248,11 +2225,11 @@
         `
       },
       'modal-trivia': {
-        title: 'Desafío Musical 200',
+        title: 'Trivia Musical en Familia',
         imageJpg: 'tom_musica.jpg',
         fallbackSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-        voice: '¡Desafío musical en familia! Son doscientas preguntas desde la Nueva Ola y Guns N Roses hasta los hits de hoy. Mientras más subes de nivel, menos segundos tienes. ¡Supera las veinte preguntas y envía tu puntaje por el premio!',
-        html: `<div id="trivia-stage" style="display: flex; flex-direction: column; gap: 9px;"></div>`
+        voice: '¡Esta es una trivia para toda la familia porque atraviesa generaciones! Juega junto a tus papás y abuelos: desde Elvis, Los Tres y el Axé, hasta el K-Pop, Trueno y lo actual. ¡Supera las veinte preguntas y envía tu puntaje por el premio!',
+        html: `<div id="trivia-stage" style="display: flex; flex-direction: column; gap: 8px;"></div>`
       },
       'modal-consultas': {
         title: 'Consultas Directas',
